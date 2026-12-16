@@ -1,0 +1,1177 @@
+/* =========================================================
+   TE BARG - ADMIN DASHBOARD
+   Works with the existing adminDashboard.html
+========================================================= */
+
+/* =========================================================
+   FONT
+========================================================= */
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../vazirmatn/Vazirmatn-VariableFont_wght.ttf") format("truetype");
+
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+  --green: #315c3a;
+  --green-dark: #24462c;
+  --green-light: #e9f1ea;
+
+  --cream: #f7f4ec;
+  --white: #ffffff;
+
+  --text: #242424;
+  --text-light: #777777;
+
+  --border: #e4e4e4;
+
+  --success: #2e7d32;
+  --danger: #c62828;
+  --warning: #ef8c00;
+
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+
+  --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.1);
+
+  --radius: 14px;
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+  box-sizing: border-box;
+
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+
+  margin: 0;
+
+  background: var(--cream);
+
+  color: var(--text);
+
+  font-family: "Vazirmatn", Arial, sans-serif;
+
+  line-height: 1.6;
+
+  direction: ltr;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+
+  max-width: 100%;
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main {
+  width: min(1400px, 100%);
+
+  margin: 0 auto;
+
+  padding: 30px;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 24px 28px;
+
+  margin-bottom: 25px;
+
+  background: var(--green);
+
+  color: var(--white);
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  font-size: 27px;
+
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  margin-bottom: 6px;
+}
+
+header p {
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 13px;
+
+  min-height: 22px;
+}
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+#logout-button {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: white;
+
+  padding: 10px 18px;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  transition: all 0.2s ease;
+}
+
+#logout-button:hover {
+  background: white;
+
+  color: var(--green);
+}
+
+#logout-button:active {
+  transform: translateY(1px);
+}
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+main > section {
+  width: 100%;
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  padding: 25px;
+
+  margin-bottom: 25px;
+
+  box-shadow: var(--shadow);
+}
+
+main > section h2 {
+  font-size: 20px;
+
+  font-weight: 700;
+
+  margin-bottom: 18px;
+
+  color: var(--text);
+}
+
+/* =========================================================
+   DASHBOARD MESSAGE
+========================================================= */
+
+#dashboard-message {
+  padding: 13px 15px;
+
+  background: #f8f8f8;
+
+  border: 1px solid var(--border);
+
+  border-radius: 9px;
+
+  color: var(--text-light);
+
+  font-size: 13px;
+}
+
+/* =========================================================
+   PRODUCT FORM
+========================================================= */
+
+#product-form {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px 20px;
+
+  margin-top: 10px;
+}
+
+/* =========================================================
+   FORM GROUPS
+========================================================= */
+
+#product-form > div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+  min-width: 0;
+}
+
+#product-form > div:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+#product-form > div:nth-child(7) {
+  min-width: 0;
+}
+
+#product-form > div:nth-child(9),
+#product-form > div:nth-child(10) {
+  flex-direction: row;
+
+  align-items: center;
+}
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+#product-form label {
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: #343434;
+}
+
+/* =========================================================
+   INPUT / SELECT / TEXTAREA
+========================================================= */
+
+#product-form input[type="text"],
+#product-form input[type="number"],
+#product-form input[type="file"],
+#product-form select,
+#product-form textarea {
+  width: 100%;
+
+  border: 1px solid var(--border);
+
+  border-radius: 9px;
+
+  background: #fff;
+
+  color: var(--text);
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+/* text / number / select */
+
+#product-form input[type="text"],
+#product-form input[type="number"],
+#product-form select {
+  height: 46px;
+
+  padding: 0 13px;
+}
+
+/* textarea */
+
+#product-form textarea {
+  min-height: 125px;
+
+  padding: 12px 13px;
+
+  resize: vertical;
+}
+
+/* file */
+
+#product-form input[type="file"] {
+  padding: 10px 12px;
+
+  min-height: 46px;
+}
+
+/* focus */
+
+#product-form input:focus,
+#product-form select:focus,
+#product-form textarea:focus {
+  border-color: var(--green);
+
+  box-shadow: 0 0 0 3px rgba(49, 92, 58, 0.1);
+}
+
+/* placeholder */
+
+#product-form input::placeholder,
+#product-form textarea::placeholder {
+  color: #aaa;
+}
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+#product-category {
+  flex: 1;
+
+  min-width: 0;
+}
+
+/* =========================================================
+   CATEGORY ROW
+========================================================= */
+
+#product-form #product-category + button {
+  flex: 0 0 42px;
+
+  width: 42px;
+
+  height: 42px;
+
+  border: none !important;
+
+  border-radius: 9px;
+
+  background: var(--green);
+
+  color: white;
+
+  transition: background 0.2s ease;
+}
+
+#product-form #product-category + button:hover {
+  background: var(--green-dark);
+}
+
+/* =========================================================
+   NEW CATEGORY BOX
+========================================================= */
+
+#new-category-box {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  background: #f7f9f7;
+
+  border: 1px solid var(--border);
+}
+
+#new-category-box input {
+  flex: 1;
+
+  min-width: 180px;
+
+  height: 40px;
+
+  padding: 0 10px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+  outline: none;
+}
+
+#new-category-box input:focus {
+  border-color: var(--green);
+}
+
+/* =========================================================
+   NEW CATEGORY BUTTONS
+========================================================= */
+
+#save-new-category,
+#cancel-new-category {
+  min-height: 40px;
+
+  padding: 0 14px;
+
+  border-radius: 8px;
+
+  border: none;
+
+  transition: 0.2s;
+}
+
+#save-new-category {
+  background: var(--green);
+
+  color: white;
+}
+
+#save-new-category:hover {
+  background: var(--green-dark);
+}
+
+#cancel-new-category {
+  background: #eeeeee;
+
+  color: #333;
+}
+
+#cancel-new-category:hover {
+  background: #e0e0e0;
+}
+
+/* =========================================================
+   CATEGORY MESSAGE
+========================================================= */
+
+#new-category-message {
+  width: 100%;
+
+  color: var(--text-light);
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   CHECKBOXES
+========================================================= */
+
+#product-featured,
+#product-active {
+  width: 17px;
+
+  height: 17px;
+
+  accent-color: var(--green);
+
+  cursor: pointer;
+}
+
+/* =========================================================
+   FORM SUBMIT / CANCEL
+========================================================= */
+
+#product-form > button[type="submit"],
+#cancel-edit-button {
+  min-height: 46px;
+
+  padding: 0 18px;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+#product-form > button[type="submit"] {
+  border: none;
+
+  background: var(--green);
+
+  color: white;
+}
+
+#product-form > button[type="submit"]:hover {
+  background: var(--green-dark);
+}
+
+#cancel-edit-button {
+  border: 1px solid var(--border);
+
+  background: #f3f3f3;
+
+  color: #333;
+}
+
+#cancel-edit-button:hover {
+  background: #e8e8e8;
+}
+
+/* =========================================================
+   PRODUCT MESSAGE
+========================================================= */
+
+#product-message {
+  margin-top: 15px;
+
+  padding: 12px 14px;
+
+  border-radius: 9px;
+
+  background: #f8f8f8;
+
+  color: var(--text-light);
+
+  font-size: 13px;
+
+  min-height: 20px;
+}
+
+/* =========================================================
+   PRODUCTS LIST
+========================================================= */
+
+#products-list-message {
+  margin-bottom: 15px;
+
+  color: var(--text-light);
+
+  font-size: 13px;
+}
+
+/* =========================================================
+   ADMIN PRODUCTS CONTAINER
+========================================================= */
+
+#admin-products-list {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+/* =========================================================
+   DYNAMIC PRODUCT ITEMS
+   Works without changing JS IDs/classes
+========================================================= */
+
+#admin-products-list > * {
+  min-width: 0;
+
+  background: white;
+
+  border: 1px solid var(--border);
+
+  border-radius: 12px;
+
+  padding: 16px;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#admin-products-list > *:hover {
+  transform: translateY(-2px);
+
+  box-shadow: var(--shadow-hover);
+}
+
+/* =========================================================
+   IMAGES INSIDE PRODUCT LIST
+========================================================= */
+
+#admin-products-list img {
+  width: 100%;
+
+  height: 210px;
+
+  object-fit: cover;
+
+  border-radius: 10px;
+
+  background: #f4f4f4;
+
+  margin-bottom: 13px;
+}
+
+/* =========================================================
+   BUTTONS INSIDE PRODUCT LIST
+========================================================= */
+
+#admin-products-list button {
+  border: none;
+
+  border-radius: 8px;
+
+  padding: 9px 13px;
+
+  margin-top: 8px;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  background: var(--green-light);
+
+  color: var(--green);
+}
+
+#admin-products-list button:hover {
+  background: var(--green);
+
+  color: white;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+  main {
+    padding: 22px;
+  }
+
+  #admin-products-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+  main {
+    padding: 18px;
+  }
+
+  header {
+    padding: 20px;
+  }
+
+  #product-form {
+    grid-template-columns: 1fr;
+  }
+
+  #product-form > div:nth-child(3) {
+    grid-column: auto;
+  }
+
+  #admin-products-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  main {
+    padding: 12px;
+  }
+
+  header {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 15px;
+
+    padding: 18px;
+
+    border-radius: 12px;
+  }
+
+  header h1 {
+    font-size: 21px;
+  }
+
+  header p {
+    font-size: 11px;
+  }
+
+  #logout-button {
+    width: 100%;
+  }
+
+  /* Sections */
+
+  main > section {
+    padding: 17px;
+
+    margin-bottom: 15px;
+
+    border-radius: 12px;
+  }
+
+  main > section h2 {
+    font-size: 17px;
+  }
+
+  /* Form */
+
+  #product-form {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  #product-form > div:nth-child(3) {
+    grid-column: auto;
+  }
+
+  /* Category */
+
+  #new-category-box {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  #new-category-box input {
+    width: 100%;
+
+    min-width: 0;
+  }
+
+  #save-new-category,
+  #cancel-new-category {
+    width: 100%;
+  }
+
+  /* Submit buttons */
+
+  #product-form > button[type="submit"],
+  #cancel-edit-button {
+    width: 100%;
+  }
+
+  /* Products */
+
+  #admin-products-list {
+    grid-template-columns: 1fr;
+  }
+
+  #admin-products-list img {
+    height: 220px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  main {
+    padding: 8px;
+  }
+
+  main > section {
+    padding: 13px;
+  }
+
+  header {
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 19px;
+  }
+
+  #product-form input[type="text"],
+  #product-form input[type="number"],
+  #product-form select {
+    height: 43px;
+  }
+}
+/* Admin category management */
+.admin-categories-list {
+  display: grid;
+  gap: 9px;
+}
+.admin-category-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(49, 92, 69, 0.14);
+  border-radius: 10px;
+  background: #fff;
+}
+.admin-category-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.admin-category-image-preview {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.admin-category-image-button {
+  border: 1px solid #315c45;
+  border-radius: 8px;
+  padding: 7px 11px;
+  color: #315c45;
+  background: #fff;
+  cursor: pointer;
+}
+.admin-category-image-button:hover:not(:disabled) {
+  color: #fff;
+  background: #315c45;
+}
+.admin-category-image-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.admin-category-delete {
+  border: 1px solid #b42318;
+  border-radius: 8px;
+  padding: 7px 11px;
+  color: #b42318;
+  background: #fff;
+  cursor: pointer;
+}
+.admin-category-delete:hover:not(:disabled) {
+  color: #fff;
+  background: #b42318;
+}
+.admin-category-delete:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Admin discount controls */
+#discounts-page {
+  margin: 20px 0;
+  padding: 24px;
+  border: 1px solid #e3e7e3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(31, 61, 48, 0.07);
+}
+#discounts-page h2 {
+  margin: 0 0 18px;
+  color: #1f3d30;
+}
+#discounts-form {
+  display: grid;
+  gap: 16px;
+}
+#discounts-form > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#discount-percent {
+  width: 110px;
+  padding: 10px 12px;
+  border: 1px solid #cfd8d1;
+  border-radius: 9px;
+  font: inherit;
+}
+.discount-picker {
+  position: relative;
+  max-width: 620px;
+  border: 1px solid #cfd8d1;
+  border-radius: 11px;
+  background: #fff;
+}
+.discount-picker[open] {
+  border-color: #315c45;
+  box-shadow: 0 6px 18px rgba(31, 61, 48, 0.1);
+}
+.discount-coupon-fields {
+  max-width: 620px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  border: 1px solid #e1e7e2;
+  border-radius: 11px;
+  background: #f8faf8;
+}
+.discount-coupon-fields > input,
+.discount-coupon-fields > select,
+.discount-expiry-fields input {
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1px solid #cfd8d1;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+.discount-expiry-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.discount-expiry-fields[hidden] {
+  display: none;
+}
+.discount-expiry-fields label {
+  display: grid;
+  gap: 6px;
+}
+.discount-date-time > span {
+  display: flex;
+  gap: 8px;
+}
+.discount-date-time > span input:first-child {
+  min-width: 0;
+  flex: 1 1 150px;
+  direction: ltr;
+}
+.discount-date-time > span input:last-child {
+  min-width: 105px;
+  flex: 0 0 105px;
+  direction: ltr;
+}
+.discount-code-management {
+  max-width: 620px;
+  padding-top: 8px;
+}
+.discount-code-management h3 {
+  margin: 0 0 10px;
+  color: #1f3d30;
+  font-size: 1rem;
+}
+.discount-code-row {
+  padding: 9px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #e6ebe7;
+}
+.discount-code-row button {
+  flex: 0 0 auto;
+  border: 1px solid #b42318 !important;
+  background: #fff !important;
+  color: #b42318 !important;
+}
+#discount-campaign-history-heading {
+  margin-top: 22px;
+}
+.discount-history-row {
+  margin-top: 8px;
+  border: 1px solid #e1e7e2;
+  border-radius: 10px;
+  background: #fff;
+}
+.discount-history-row summary {
+  padding: 11px 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #1f3d30;
+  cursor: pointer;
+  font-weight: 650;
+}
+.discount-history-detail {
+  padding: 4px 14px 14px;
+  display: grid;
+  gap: 6px;
+  color: #59645d;
+  font-size: 0.9rem;
+}
+.discount-history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+}
+.discount-history-actions button {
+  width: auto !important;
+  min-height: 36px !important;
+  padding: 7px 12px !important;
+  border: 1px solid #315c45 !important;
+  border-radius: 8px !important;
+  background: #315c45 !important;
+  color: #fff !important;
+  font: inherit;
+  cursor: pointer;
+}
+.discount-history-actions button[data-delete-campaign] {
+  border-color: #b42318 !important;
+  background: #fff !important;
+  color: #b42318 !important;
+}
+.discount-history-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.discount-picker summary {
+  min-height: 48px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #1f3d30;
+  font-weight: 700;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.discount-picker summary span {
+  color: #66736a;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.discount-picker-search {
+  display: block;
+  padding: 0 12px 10px;
+}
+.discount-picker-search input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d9e0da;
+  border-radius: 8px;
+  font: inherit;
+}
+.discount-options {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px 12px 12px;
+  display: grid;
+  gap: 4px;
+}
+.discount-option {
+  min-height: 40px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.discount-option:hover {
+  background: #f2f6f2;
+}
+.discount-option input {
+  width: 17px;
+  height: 17px;
+  accent-color: #315c45;
+}
+.discount-option[hidden] {
+  display: none;
+}
+#discounts-form button {
+  width: fit-content;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid #315c45;
+  border-radius: 9px;
+  background: #315c45;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+#discounts-message {
+  min-height: 1.5em;
+  color: #315c45;
+}
+@media (max-width: 600px) {
+  #discounts-page {
+    padding: 16px;
+  }
+  .discount-picker {
+    max-width: 100%;
+  }
+  #discounts-form button {
+    width: 100%;
+  }
+  .discount-expiry-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-management-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 22px;
+}
+.admin-management-actions button {
+  min-width: 250px;
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid rgba(49, 92, 69, 0.2);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff 0%, #f4f8f4 100%);
+  color: #315c45;
+  box-shadow: 0 4px 12px rgba(31, 61, 48, 0.07);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+.admin-management-actions button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(49, 92, 69, 0.4);
+  box-shadow: 0 7px 18px rgba(31, 61, 48, 0.12);
+}
+.admin-management-actions button[aria-expanded="true"] {
+  background: #eaf2ec;
+  border-color: rgba(49, 92, 69, 0.4);
+}
+@media (max-width: 600px) {
+  .admin-management-actions {
+    align-items: stretch;
+  }
+  .admin-management-actions button {
+    width: 100%;
+    min-width: 0;
+  }
+}

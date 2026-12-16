@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TE BARG Admin Login</title>
+  </head>
+
+  <body>
+    <main>
+      <h1>TE BARG Admin</h1>
+
+      <form id="login-form">
+        <div>
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required />
+        </div>
+
+        <div>
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p id="message"></p>
+
+      <pre id="result"></pre>
+    </main>
+
+    <script type="module" src="./js/admin/adminAuth.js"></script>
+  </body>
+</html>

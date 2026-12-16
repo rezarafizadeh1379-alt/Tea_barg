@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./css/indexStyle.css?v=20261212-01" />
+    <link rel="stylesheet" href="./css/siteHeader.css" />
+
+    <link rel="stylesheet" href="./css/cartStyle.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
+
+    <link rel="stylesheet" href="./vazirmatn/Vazirmatn-VariableFont_wght.ttf" />
+
+    <title>تی برگ | فروشگاه چای و دمنوش</title>
+    <link rel="stylesheet" href="./css/priceDisplay.css?v=20261201-01" />
+  </head>
+
+  <body id="top">
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div data-site-header></div>
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero">
+      <div class="hero-banner-frame">
+        <img class="hero-banner" id="hero-banner" alt="بنر فروشگاه" hidden />
+        <img
+          src="./Asset/image/hero_leaf_01.webp"
+          class="hero-leaf hero-leaf--one"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          src="./Asset/image/hero_leaf_02.webp"
+          class="hero-leaf hero-leaf--two"
+          alt=""
+          aria-hidden="true"
+        />
+      </div>
+    </section>
+
+    <section class="values-section" dir="rtl">
+      <div class="values-title">
+        <span class="title-line"></span>
+        <h2>ارزش‌های ما</h2>
+        <span class="title-line"></span>
+      </div>
+
+      <div class="values-grid">
+        <!-- Card 1 -->
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path
+                d="M32 54V30
+               M32 34C24 25 14 25 8 27
+               C10 39 18 46 32 46
+               M32 29C38 18 48 13 57 13
+               C57 28 49 37 32 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <h3>طبیعی و سالم</h3>
+          <p>بدون افزودنی شیمیایی</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle
+                cx="32"
+                cy="32"
+                r="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+              />
+              <path
+                d="M32 19L36 27L45 28L38.5 34L40 43L32 39L24 43L25.5 34L19 28L28 27Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <h3>کیفیت ممتاز</h3>
+          <p>انتخاب بهترین برگ‌های چای</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path
+                d="M8 45L21 31L28 37L43 20L56 45Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M39 28L43 24L47 28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <h3>الهام از گیلان</h3>
+          <p>برگرفته از طبیعت و فرهنگ شمال</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path
+                d="M32 51
+               C28 47 12 38 12 25
+               C12 18 17 13 24 13
+               C28 13 31 16 32 19
+               C33 16 36 13 40 13
+               C47 13 52 18 52 25
+               C52 38 36 47 32 51Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <h3>تجربه‌ای اصیل</h3>
+          <p>ترکیب سنت، عطر و طعم ناب</p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="discount-banner"
+      class="discount-banner"
+      hidden
+      aria-labelledby="discount-banner-title"
+    >
+      <div class="discount-banner-heading">
+        <div class="discount-banner-intro">
+          <h2 id="discount-banner-title"></h2>
+          <a class="discount-campaign-cta" href="#discount-products">
+            مشاهده کالاهای تخفیف‌دار <span aria-hidden="true">←</span>
+          </a>
+        </div>
+        <p id="discount-campaign-title" class="discount-campaign-title"></p>
+        <div id="discount-countdown-wrap" class="discount-countdown-wrap">
+          <p
+            id="discount-countdown-caption"
+            class="discount-countdown-caption"
+          ></p>
+          <div id="discount-countdown" role="timer" aria-live="polite"></div>
+        </div>
+      </div>
+      <div
+        id="discount-products"
+        class="discount-products"
+        aria-label="کالاهای تخفیف‌دار"
+      ></div>
+    </section>
+
+    <!-- =========================
+         CATEGORY NAV
+         app.js fills this section
+    ========================== -->
+
+    <section id="categories" class="categories-section">
+      <div class="section-container">
+        <div id="category-nav" class="category-nav"></div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PRODUCTS
+         app.js creates category sections
+    ========================== -->
+
+    <main id="products" class="products-page">
+      <section
+        id="search-results"
+        class="search-results"
+        hidden
+        aria-live="polite"
+      >
+        <h2 id="search-results-title" class="section-title">نتایج جست‌وجو</h2>
+        <p id="search-results-status" class="search-results-status"></p>
+        <div id="search-results-grid" class="category-products-grid"></div>
+      </section>
+      <div id="category-products" class="category-products"></div>
+    </main>
+
+    <!-- =========================
+         CART
+    ========================== -->
+
+    <aside id="cart" class="cart">
+      <div class="cart-header">
+        <h2>سبد خرید</h2>
+
+        <button type="button" id="close-cart" aria-label="بستن سبد خرید">
+          ×
+        </button>
+      </div>
+
+      <div id="cart-items" class="cart-items"></div>
+
+      <div class="cart-footer">
+        <div>
+          تعداد:
+          <span id="total-items">0</span>
+        </div>
+
+        <div>
+          مجموع:
+          <span id="total-price">0</span>
+        </div>
+        <a class="cart-view-link" href="./cart.html">مشاهده سبد خرید</a>
+      </div>
+    </aside>
+    <button
+      id="cart-reopen"
+      class="cart-reopen"
+      type="button"
+      aria-label="باز کردن سبد خرید"
+      aria-controls="cart"
+      aria-expanded="false"
+      hidden
+    >
+      <span aria-hidden="true">🛒</span>
+      <span class="cart-reopen-count">۰</span>
+    </button>
+
+    <!-- Reusable shared footer -->
+    <div data-site-footer></div>
+
+    <!-- =========================
+         APP
+    ========================== -->
+
+    <script type="module" src="./js/app.js?v=20261212-01"></script>
+    <script src="./js/footer.js" defer></script>
+    <script src="./js/siteHeader.js?v=20261201-08" defer></script>
+  </body>
+</html>

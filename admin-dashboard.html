@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/cssAdminDashboard.css?v=20261128-07" />
+    <link rel="stylesheet" href="./vazirmatn/Vazirmatn-VariableFont_wght.ttf" />
+    <title>TE BARG Admin Dashboard</title>
+  </head>
+
+  <body>
+    <main>
+      <!-- =========================
+           Admin Header
+      ========================== -->
+
+      <header>
+        <div>
+          <h1>TE BARG Admin</h1>
+
+          <p id="admin-email">Checking session...</p>
+        </div>
+
+        <button id="logout-button" type="button">Logout</button>
+      </header>
+
+      <!-- =========================
+           Dashboard
+      ========================== -->
+
+      <section>
+        <h2>Dashboard</h2>
+
+        <p id="dashboard-message">Loading...</p>
+      </section>
+
+      <div
+        class="admin-management-actions"
+        aria-label="Admin management sections"
+      >
+        <button
+          id="open-banner-page"
+          type="button"
+          aria-controls="banner-page"
+          aria-expanded="false"
+        >
+          Manage hero banner
+        </button>
+        <button
+          id="open-discounts-page"
+          type="button"
+          aria-controls="discounts-page"
+          aria-expanded="false"
+        >
+          Manage product discounts
+        </button>
+        <button
+          id="open-categories-page"
+          type="button"
+          aria-controls="categories-page"
+          aria-expanded="false"
+        >
+          Manage Categories
+        </button>
+      </div>
+      <section id="discounts-page" hidden aria-labelledby="discounts-heading">
+        <h2 id="discounts-heading">Product discounts</h2>
+        <form id="discounts-form">
+          <div class="discount-title-field">
+            <label for="discount-title">Discount title</label>
+            <input id="discount-title" type="text" maxlength="100" placeholder="مثلاً جشنواره تخفیف چای" required />
+          </div>
+          <div class="discount-expiry-fields">
+            <label class="discount-date-time" for="campaign-start-date">Campaign starts (Jalali)
+              <span><input id="campaign-start-date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۷" /><input id="campaign-start-time" type="text" inputmode="numeric" maxlength="5" placeholder="۱۴:۳۰" /></span>
+            </label>
+            <label class="discount-date-time" for="campaign-end-date">Campaign ends (Jalali)
+              <span><input id="campaign-end-date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۰" /><input id="campaign-end-time" type="text" inputmode="numeric" maxlength="5" placeholder="۲۳:۵۹" /></span>
+            </label>
+          </div>
+          <div>
+            <label for="discount-percent">Discount percentage</label>
+            <input
+              id="discount-percent"
+              name="percent"
+              type="number"
+              min="1"
+              max="99"
+              step="1"
+              required
+            />
+            <span>%</span>
+          </div>
+          <details class="discount-picker" id="discount-category-picker">
+            <summary>
+              Categories <span id="discount-category-count">0 selected</span>
+            </summary>
+            <label class="discount-picker-search">
+              <span class="visually-hidden">Search categories</span>
+              <input
+                id="discount-category-search"
+                type="search"
+                placeholder="Search categories"
+                autocomplete="off"
+              />
+            </label>
+            <div
+              id="discount-categories-list"
+              class="discount-options"
+              role="group"
+              aria-label="Categories"
+              aria-live="polite"
+            ></div>
+          </details>
+          <details class="discount-picker" id="discount-product-picker">
+            <summary>
+              Products <span id="discount-product-count">0 selected</span>
+            </summary>
+            <label class="discount-picker-search">
+              <span class="visually-hidden">Search products</span>
+              <input
+                id="discount-product-search"
+                type="search"
+                placeholder="Search products"
+                autocomplete="off"
+              />
+            </label>
+            <div
+              id="discount-products-list"
+              class="discount-options"
+              role="group"
+              aria-label="Products"
+              aria-live="polite"
+            ></div>
+          </details>
+          <div class="discount-coupon-fields">
+            <label for="discount-code">Coupon code</label>
+            <input
+              id="discount-code"
+              name="code"
+              type="text"
+              maxlength="40"
+              autocomplete="off"
+              placeholder="Example: TEA50"
+            />
+            <label for="discount-expiry-mode">Code expiry</label>
+            <select id="discount-expiry-mode">
+              <option value="date">Date and time range</option>
+              <option value="hours">Hours from creation</option>
+            </select>
+            <div id="discount-date-fields" class="discount-expiry-fields">
+              <label class="discount-date-time" for="discount-valid-from-date">
+                Available from (Jalali)
+                <span>
+                  <input
+                    id="discount-valid-from-date"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="۱۴۰۵/۰۹/۰۷"
+                    autocomplete="off"
+                  />
+                  <input
+                    id="discount-valid-from-time"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="5"
+                    placeholder="۱۴:۳۰"
+                    aria-label="Start time in 24-hour format"
+                  />
+                </span>
+              </label>
+              <label class="discount-date-time" for="discount-valid-until-date">
+                Expires at (Jalali)
+                <span>
+                  <input
+                    id="discount-valid-until-date"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="۱۴۰۵/۰۹/۱۰"
+                    autocomplete="off"
+                  />
+                  <input
+                    id="discount-valid-until-time"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="5"
+                    placeholder="۱۴:۳۰"
+                    aria-label="Expiration time in 24-hour format"
+                  />
+                </span>
+              </label>
+            </div>
+            <div
+              id="discount-hours-field"
+              class="discount-expiry-fields"
+              hidden
+            >
+              <label for="discount-hours"
+                >Valid for (hours)
+                <input
+                  id="discount-hours"
+                  type="number"
+                  min="1"
+                  max="8760"
+                  step="1"
+                  value="12"
+              /></label>
+            </div>
+            <button id="create-discount-code" type="button">
+              Create coupon code
+            </button>
+          </div>
+          <section
+            class="discount-code-management"
+            aria-labelledby="discount-code-list-heading"
+          >
+            <h3 id="discount-code-list-heading">Created coupon codes</h3>
+            <div id="discount-code-list" aria-live="polite"></div>
+            <h3 id="discount-campaign-history-heading">Discount campaign history</h3>
+            <div id="discount-campaign-history" aria-live="polite"></div>
+          </section>
+          <button type="submit">Apply discount to selected items</button>
+        </form>
+        <p id="discounts-message" role="status" aria-live="polite"></p>
+      </section>
+      <section id="banner-page" hidden aria-labelledby="banner-heading">
+        <h2 id="banner-heading">Hero banner</h2>
+        <label for="banner-file">Choose banner image</label>
+        <input id="banner-file" type="file" accept="image/*" />
+        <img
+          id="banner-preview"
+          alt="Banner preview"
+          hidden
+          style="max-width: 100%; max-height: 360px"
+        />
+        <button id="save-banner" type="button">Save banner</button>
+        <p id="banner-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section
+        class="admin-category-management"
+        id="categories-page"
+        hidden
+        aria-labelledby="categories-heading"
+      >
+        <h2 id="categories-heading">Manage Categories</h2>
+        <p id="admin-categories-message" role="status" aria-live="polite"></p>
+        <div id="admin-categories-list" class="admin-categories-list"></div>
+      </section>
+
+      <!-- =========================
+           Add / Edit Product
+      ========================== -->
+
+      <section>
+        <h2>Add / Edit Product</h2>
+
+        <form id="product-form">
+          <div>
+            <label for="product-name"> Product Name </label>
+
+            <input id="product-name" type="text" required />
+          </div>
+
+          <div>
+            <label for="product-slug"> Slug </label>
+
+            <input
+              id="product-slug"
+              type="text"
+              placeholder="fanjan-mehr"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="product-description"> Description </label>
+
+            <textarea id="product-description" rows="5"></textarea>
+          </div>
+
+          <div>
+            <label for="product-price"> Price </label>
+
+            <input id="product-price" type="number" min="0" step="1" required />
+          </div>
+
+          <div>
+            <label for="product-original-price"> Original Price </label>
+
+            <input id="product-original-price" type="number" min="0" step="1" />
+          </div>
+
+          <div>
+            <label for="product-weight"> Weight </label>
+
+            <input id="product-weight" type="text" placeholder="250g" />
+          </div>
+
+          <div>
+            <label for="product-image"> Product Image </label>
+
+            <input id="product-image" type="file" accept="image/*" />
+          </div>
+
+          <div>
+            <label for="product-category"> Categories (select multiple) </label>
+
+            <div style="display: flex; align-items: center; gap: 6px">
+              <select
+                id="product-category"
+                name="categoryIds"
+                multiple
+                required
+                size="5"
+                aria-describedby="product-category-help"
+              >
+                <option value="">Select category</option>
+              </select>
+
+              <button
+                id="add-category-button"
+                type="button"
+                title="Add category"
+                style="
+                  width: 32px;
+                  height: 32px;
+                  font-size: 20px;
+                  cursor: pointer;
+                  padding: 0;
+                "
+              >
+                +
+              </button>
+            </div>
+            <small id="product-category-help"
+              >Use Ctrl (Windows) or Command (Mac) to select more than one
+              category.</small
+            >
+
+            <div id="new-category-box" hidden style="margin-top: 8px">
+              <input
+                id="new-category-name"
+                type="text"
+                placeholder="New category name"
+              />
+
+              <button id="save-new-category" type="button">Save</button>
+
+              <button id="cancel-new-category" type="button">Cancel</button>
+
+              <p id="new-category-message"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="product-stock"> Stock </label>
+
+            <input
+              id="product-stock"
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+            />
+          </div>
+
+          <div>
+            <label>
+              <input id="product-featured" type="checkbox" />
+
+              Featured
+            </label>
+          </div>
+
+          <div>
+            <label>
+              <input id="product-active" type="checkbox" checked />
+
+              Active
+            </label>
+          </div>
+
+          <button type="submit">Add Product</button>
+
+          <button id="cancel-edit-button" type="button" hidden>
+            Cancel Edit
+          </button>
+        </form>
+
+        <p id="product-message"></p>
+      </section>
+
+      <!-- =========================
+           Products List
+      ========================== -->
+
+      <section>
+        <h2>Products</h2>
+
+        <p id="products-list-message">Loading...</p>
+
+        <div id="admin-products-list"></div>
+      </section>
+    </main>
+
+    <!-- =========================
+         Scripts
+    ========================== -->
+
+    <script
+      type="module"
+      src="./js/admin/adminDashboard.js?v=20261128-01"
+    ></script>
+
+    <script
+      type="module"
+      src="./js/admin/adminProducts.js?v=20261127-04"
+    ></script>
+    <script
+      type="module"
+      src="./js/admin/adminDiscounts.js?v=20261128-07"
+    ></script>
+  </body>
+</html>

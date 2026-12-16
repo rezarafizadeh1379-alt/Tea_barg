@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>&#x062D;&#x0633;&#x0627;&#x0628; &#x06A9;&#x0627;&#x0631;&#x0628;&#x0631; | &#x062A;&#x06CC; &#x0628;&#x0631;&#x06AF;</title>
+    <link rel="stylesheet" href="./css/siteHeader.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
+    <link rel="stylesheet" href="./css/userAccount.css?v=20261201-01" />
+  </head>
+  <body>
+    <div data-site-header></div>
+    <main class="account-page">
+      <header class="account-page-heading">
+        <span>&#x0645;&#x0646;&#x0648;&#x06CC; &#x06A9;&#x0627;&#x0631;&#x0628;&#x0631;&#x06CC;</span>
+        <h1>&#x062D;&#x0633;&#x0627;&#x0628; &#x06A9;&#x0627;&#x0631;&#x0628;&#x0631;</h1>
+        <p>&#x0645;&#x062F;&#x06CC;&#x0631;&#x06CC;&#x062A; &#x067E;&#x0631;&#x0648;&#x0641;&#x0627;&#x06CC;&#x0644; &#x0648; &#x067E;&#x06CC;&#x06AF;&#x06CC;&#x0631;&#x06CC; &#x0633;&#x0641;&#x0627;&#x0631;&#x0634&#x200C;&#x0647;&#x0627;&#x06CC; &#x0634;&#x0645;&#x0627;</p>
+      </header>
+      <p id="account-message" role="status" aria-live="polite"></p>
+
+      <section id="auth-section">
+        <h2>&#x0648;&#x0631;&#x0648;&#x062F;</h2>
+        <form id="login-form">
+          <label for="login-email">&#x0627;&#x06CC;&#x0645;&#x06CC;&#x0644;</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required />
+          <label for="login-password">&#x0631;&#x0645;&#x0632; &#x0648;&#x0631;&#x0648;&#x062F;</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+          <button type="submit">&#x0648;&#x0631;&#x0648;&#x062F; &#x0628;&#x0647; &#x062D;&#x0633;&#x0627;&#x0628;</button>
+        </form>
+
+        <h2>&#x062B;&#x0628;&#x062A;&#x200C;&#x0646;&#x0627;&#x0645;</h2>
+        <p>&#x0627;&#x06AF;&#x0631; &#x062D;&#x0633;&#x0627;&#x0628; &#x0646;&#x062F;&#x0627;&#x0631;&#x06CC;&#x062F;&#x060C; &#x0627;&#x0648;&#x0644; &#x062B;&#x0628;&#x062A;&#x200C;&#x0646;&#x0627;&#x0645; &#x06A9;&#x0646;&#x06CC;&#x062F;. &#x0631;&#x0645;&#x0632; &#x0628;&#x0627;&#x06CC;&#x062F; &#x062D;&#x062F;&#x0627;&#x0642;&#x0644; ۸ &#x06A9;&#x0627;&#x0631;&#x0627;&#x06A9;&#x062A;&#x0631; &#x0628;&#x0627;&#x0634;&#x062F;.</p>
+        <form id="register-form">
+          <label for="register-email">&#x0627;&#x06CC;&#x0645;&#x06CC;&#x0644;</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" required />
+          <label for="register-password">&#x0631;&#x0645;&#x0632; &#x0648;&#x0631;&#x0648;&#x062F;</label>
+          <input id="register-password" name="password" type="password" minlength="8" autocomplete="new-password" required />
+          <button type="submit">&#x0627;&#x06CC;&#x062C;&#x0627;&#x062F; &#x062D;&#x0633;&#x0627;&#x0628;</button>
+        </form>
+      </section>
+
+      <section id="account-section" hidden>
+        <nav class="account-layout" aria-label="&#x0645;&#x0646;&#x0648;&#x06CC; &#x062D;&#x0633;&#x0627;&#x0628;">
+          <div class="account-sidebar" id="account-sidebar" role="tablist" aria-orientation="vertical">
+            <button class="account-tab is-active" id="tab-profile" type="button" role="tab" aria-selected="true" aria-controls="panel-profile" data-account-tab="panel-profile">&#x067E;&#x0631;&#x0648;&#x0641;&#x0627;&#x06CC;&#x0644; &#x0645;&#x0646;</button>
+            <button class="account-tab" id="tab-orders" type="button" role="tab" aria-selected="false" aria-controls="panel-orders" data-account-tab="panel-orders">&#x0633;&#x0641;&#x0627;&#x0631;&#x0634; &#x0647;&#x0627;&#x06CC; &#x0645;&#x0646;</button>
+            <button class="account-tab" id="tab-addresses" type="button" role="tab" aria-selected="false" aria-controls="panel-addresses" data-account-tab="panel-addresses">&#x0622;&#x062F;&#x0631;&#x0633; &#x0647;&#x0627;&#x06CC; &#x0645;&#x0646;</button>
+            <button class="account-tab" id="tab-favorites" type="button" role="tab" aria-selected="false" aria-controls="panel-favorites" data-account-tab="panel-favorites">&#x0645;&#x0648;&#x0631;&#x062F; &#x0639;&#x0644;&#x0627;&#x0642;&#x0647; &#x0647;&#x0627;</button>
+            <button id="logout-button" class="account-tab logout-tab" type="button">&#x062E;&#x0631;&#x0648;&#x062C;</button>
+          </div>
+
+          <div class="account-panels">
+          <section id="panel-profile" class="account-panel" role="tabpanel" aria-labelledby="tab-profile">
+        <p class="account-email-line">&#x0627;&#x06CC;&#x0645;&#x06CC;&#x0644;: <strong id="account-email"></strong></p>
+        <h2>&#x0627;&#x0637;&#x0644;&#x0627;&#x0639;&#x0627;&#x062A; &#x06AF;&#x06CC;&#x0631;&#x0646;&#x062F;&#x0647;</h2>
+        <form id="profile-form">
+          <label for="profile-full-name">&#x0646;&#x0627;&#x0645; &#x0648; &#x0646;&#x0627;&#x0645; &#x062E;&#x0627;&#x0646;&#x0648;&#x0627;&#x062F;&#x06AF;&#x06CC;</label>
+          <input id="profile-full-name" name="full_name" autocomplete="name" readonly required />
+          <label for="profile-mobile">&#x0634;&#x0645;&#x0627;&#x0631;&#x0647; &#x0645;&#x0648;&#x0628;&#x0627;&#x06CC;&#x0644;</label>
+          <input id="profile-mobile" name="mobile" type="tel" autocomplete="tel" readonly required />
+          <label for="profile-address">&#x0622;&#x062F;&#x0631;&#x0633;</label>
+          <textarea id="profile-address" name="address" autocomplete="street-address" readonly required></textarea>
+          <label for="profile-province">&#x0627;&#x0633;&#x062A;&#x0627;&#x0646;</label>
+          <input id="profile-province" name="province" autocomplete="address-level1" readonly required />
+          <label for="profile-city">&#x0634;&#x0647;&#x0631;</label>
+          <input id="profile-city" name="city" autocomplete="address-level2" readonly required />
+          <label for="profile-postal-code">&#x06A9;&#x062F; &#x067E;&#x0633;&#x062A;&#x06CC;</label>
+          <input id="profile-postal-code" name="postal_code" autocomplete="postal-code" readonly required />
+        </form>
+          </section>
+          <section id="panel-orders" class="account-panel" role="tabpanel" aria-labelledby="tab-orders" hidden>
+        <h2>&#x062A;&#x0627;&#x0631;&#x06CC;&#x062E;&#x0686;&#x0647; &#x0633;&#x0641;&#x0627;&#x0631;&#x0634</h2>
+        <button id="submit-order-button" type="button">&#x062B;&#x0628;&#x062A; &#x0633;&#x0641;&#x0627;&#x0631;&#x0634; &#x0633;&#x0628;&#x062F; &#x0641;&#x0639;&#x0644;&#x06CC;</button>
+        <div id="order-history" aria-live="polite"></div>
+          </section>
+          <section id="panel-addresses" class="account-panel" role="tabpanel" aria-labelledby="tab-addresses" hidden>
+            <h2>&#x0622;&#x062F;&#x0631;&#x0633; &#x0647;&#x0627;&#x06CC; &#x0645;&#x0646;</h2>
+            <button type="button" class="account-primary-action" id="add-address-button">&#x0627;&#x0641;&#x0632;&#x0648;&#x062F;&#x0646; &#x0622;&#x062F;&#x0631;&#x0633; &#x062C;&#x062F;&#x06CC;&#x062F;</button>
+            <form id="address-form" hidden>
+              <h3>&#x0627;&#x0637;&#x0644;&#x0627;&#x0639;&#x0627;&#x062A; &#x06AF;&#x06CC;&#x0631;&#x0646;&#x062F;&#x0647;</h3>
+              <label for="address-full-name">&#x0646;&#x0627;&#x0645; &#x0648; &#x0646;&#x0627;&#x0645; &#x062E;&#x0627;&#x0646;&#x0648;&#x0627;&#x062F;&#x06AF;&#x06CC;</label><input id="address-full-name" name="full_name" autocomplete="name" required />
+              <label for="address-mobile">&#x0634;&#x0645;&#x0627;&#x0631;&#x0647; &#x0645;&#x0648;&#x0628;&#x0627;&#x06CC;&#x0644;</label><input id="address-mobile" name="mobile" type="tel" autocomplete="tel" required />
+              <label for="address-province">&#x0627;&#x0633;&#x062A;&#x0627;&#x0646;</label><input id="address-province" name="province" autocomplete="address-level1" required />
+              <label for="address-city">&#x0634;&#x0647;&#x0631;</label><input id="address-city" name="city" autocomplete="address-level2" required />
+              <label for="address-text">&#x0622;&#x062F;&#x0631;&#x0633;</label><textarea id="address-text" name="address" autocomplete="street-address" required></textarea>
+              <label for="address-postal-code">&#x06A9;&#x062F; &#x067E;&#x0633;&#x062A;&#x06CC;</label><input id="address-postal-code" name="postal_code" autocomplete="postal-code" required />
+              <label><input type="checkbox" name="is_default" value="true" /> &#x0622;&#x062F;&#x0631;&#x0633; &#x067E;&#x06CC;&#x0634;&#x200C;&#x0641;&#x0631;&#x0636;</label>
+              <button type="submit">&#x0630;&#x062E;&#x06CC;&#x0631;&#x0647; &#x0622;&#x062F;&#x0631;&#x0633;</button>
+              <button type="button" id="cancel-address-button">&#x0627;&#x0646;&#x0635;&#x0631;&#x0627;&#x0641;</button>
+            </form>
+            <div id="address-list" aria-live="polite"></div>
+          </section>
+          <section id="panel-favorites" class="account-panel" role="tabpanel" aria-labelledby="tab-favorites" hidden>
+            <h2>&#x0645;&#x0648;&#x0631;&#x062F; &#x0639;&#x0644;&#x0627;&#x0642;&#x0647; &#x0647;&#x0627;</h2>
+            <div id="account-favorites"><p>&#x0647;&#x0646;&#x0648;&#x0632; &#x0645;&#x062D;&#x0635;&#x0648;&#x0644;&#x06CC; &#x0628;&#x0647; &#x0645;&#x0648;&#x0631;&#x062F; &#x0639;&#x0644;&#x0627;&#x0642;&#x0647;&#x200C;&#x0647;&#x0627; &#x0627;&#x0636;&#x0627;&#x0641;&#x0647; &#x0646;&#x0634;&#x062F;&#x0647; &#x0627;&#x0633;&#x062A.</p></div>
+          </section>
+          </div>
+        </div>
+      </section>
+      <dialog id="account-confirm-dialog" class="account-confirm-dialog">
+        <form method="dialog">
+          <p id="account-confirm-message"></p>
+          <div class="confirm-actions">
+            <button type="submit" value="yes" class="confirm-yes">&#x0628;&#x0644;&#x0647;</button>
+            <button type="submit" value="no" class="confirm-no">&#x062E;&#x06CC;&#x0631;</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <div data-site-footer></div>
+    <script src="./js/siteHeader.js?v=20261201-06" defer></script>
+    <script src="./js/footer.js" defer></script>
+    <script type="module" src="./js/userAccount.js?v=20261201-03"></script>
+  </body>
+</html>

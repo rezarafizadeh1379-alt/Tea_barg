@@ -1,0 +1,67 @@
+<header class="site-header">
+      <div class="header-container">
+        <button type="button" class="mobile-menu-btn" aria-label="باز کردن منو" aria-controls="site-mobile-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button><a href="./index.html" class="logo" aria-label="تی برگ، صفحه اصلی"><span class="logo-fa">تی برگ</span><span class="logo-en">TE BARG</span></a>
+
+        <nav class="main-nav" aria-label="منوی اصلی">
+          <a href="./index.html">خانه</a>
+
+          <a href="./allProducts.html">محصولات</a>
+
+          <a href="./categories.html">دسته‌بندی‌ها</a>
+          <div class="nav-dropdown">
+            <a
+              class="nav-dropdown-toggle"
+              href="#"
+              aria-haspopup="true"
+              aria-expanded="false"
+              >روش دم‌آوری <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></a
+            >
+            <div class="nav-dropdown-menu" hidden>
+              <a href="./index.html#tea-brewing">روش دم‌آوری چای</a>
+              <a href="./index.html#herbal-brewing">روش دم‌آوری دمنوش</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="search-btn"
+            aria-label="جستجو"
+            aria-controls="site-search"
+            aria-expanded="false"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4.2 4.2"/></svg></button>
+
+          <div class="account-menu-wrap">
+            <button type="button" class="account-btn" aria-label="&#x062D;&#x0633;&#x0627;&#x0628; &#x06A9;&#x0627;&#x0631;&#x0628;&#x0631;" aria-controls="account-dropdown" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.6 3.2-5.5 7-5.5s6.5 1.9 7 5.5"/></svg><span class="account-label">حساب کاربر</span></button>
+            <nav id="account-dropdown" class="account-dropdown" aria-label="&#x0645;&#x0646;&#x0648;&#x06CC; &#x062D;&#x0633;&#x0627;&#x0628;" hidden>
+              <a href="./userAccount.html#login-form" data-account-guest>&#x0648;&#x0631;&#x0648;&#x062F; / &#x062B;&#x0628;&#x062A;&#x200C;&#x0646;&#x0627;&#x0645;</a>
+              <a href="./userAccount.html#account-sidebar" data-account-user>&#x067E;&#x0631;&#x0648;&#x0641;&#x0627;&#x06CC;&#x0644; &#x0645;&#x0646;</a>
+              <a href="./userAccount.html#panel-orders" data-account-user>&#x0633;&#x0641;&#x0627;&#x0631;&#x0634; &#x0647;&#x0627;&#x06CC; &#x0645;&#x0646;</a>
+              <a href="./userAccount.html#panel-addresses" data-account-user>&#x0622;&#x062F;&#x0631;&#x0633; &#x0647;&#x0627;&#x06CC; &#x0645;&#x0646;</a>
+              <a href="./userAccount.html#panel-favorites" data-account-user>&#x0639;&#x0644;&#x0627;&#x0642;&#x0647;&#x200C;&#x0645;&#x0646;&#x062F;&#x06CC;&#x200C;&#x0647;&#x0627;&#x06CC; &#x0645;&#x0646;</a>
+              <a href="./userAccount.html#logout" data-account-user>&#x062E;&#x0631;&#x0648;&#x062C;</a>
+            </nav>
+          </div>
+
+          <a href="./cart.html" class="cart-btn" aria-label="سبد خرید" aria-controls="cart"><img src="./Asset/image/te-barg-shopping-bag.svg" alt="" aria-hidden="true" /><span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+      <div class="mobile-nav-backdrop" hidden></div>
+      <nav id="site-mobile-nav" class="mobile-nav" aria-label="منوی موبایل" hidden><a href="./index.html">خانه</a><a href="./allProducts.html">محصولات</a><a href="./categories.html">دسته‌بندی‌ها</a><div class="mobile-nav-dropdown"><button type="button" class="mobile-brew-toggle" aria-expanded="false">روش دم‌آوری <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></button><div class="mobile-brew-links" hidden><a href="./index.html#tea-brewing">روش دم‌آوری چای</a><a href="./index.html#herbal-brewing">روش دم‌آوری دمنوش</a></div></div></nav>
+      <form id="site-search" class="site-search" role="search" hidden>
+        <label class="visually-hidden" for="site-search-input"
+          >جست‌وجوی محصولات</label
+        >
+        <input
+          id="site-search-input"
+          type="search"
+          placeholder="نام محصول را جست‌وجو کنید…"
+          autocomplete="off"
+        />
+        <button type="button" id="close-search" aria-label="بستن جست‌وجو">
+          ×
+        </button>
+      </form>
+    </header>

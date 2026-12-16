@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>سبد خرید | تی برگ</title>
+
+    <link rel="stylesheet" href="./css/cartPage.css" />
+      <link rel="stylesheet" href="./css/priceDisplay.css?v=20261201-01" />
+</head>
+
+  <body>
+    <main class="cart-page">
+      <header class="cart-page-header">
+        <a href="./index.html" class="back-link"> بازگشت به فروشگاه </a>
+
+        <h1>سبد خرید</h1>
+
+        <span id="cart-page-count" class="cart-page-count"> 0 کالا </span>
+      </header>
+
+      <section class="cart-layout">
+        <div id="cart-items" class="cart-items">
+          <p class="empty-cart">در حال بارگذاری...</p>
+        </div>
+
+        <aside class="cart-summary">
+          <h2>خلاصه سفارش</h2>
+
+          <div class="summary-row">
+            <span> تعداد کالا </span>
+
+            <strong id="total-items"> 0 </strong>
+          </div>
+
+          <div class="summary-row">
+            <span> مجموع </span>
+
+            <strong>
+              <span id="total-price"> 0 </span>
+
+              تومان
+            </strong>
+          </div>
+
+          <button id="checkout-button" type="button">ادامه فرایند خرید</button>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="./js/cartPage.js?v=20261201-02"></script>
+  </body>
+</html>

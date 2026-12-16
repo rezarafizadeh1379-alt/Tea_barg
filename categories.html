@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f0e6" />
+    <link rel="stylesheet" href="./css/indexStyle.css" />
+    
+
+    <link rel="stylesheet" href="./css/siteHeader.css" />
+    <link rel="stylesheet" href="./css/cartStyle.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
+    <link rel="stylesheet" href="./css/categoriesStyle.css" />
+    <title>دسته‌بندی محصولات | تی برگ</title>
+      <link rel="stylesheet" href="./css/priceDisplay.css?v=20261201-01" />
+</head>
+  <body class="categories-page">
+    <div data-site-header></div>
+
+    <main class="category-page-shell">
+      <nav class="category-breadcrumb" aria-label="مسیر صفحه">
+        <a href="./index.html">خانه</a>
+        <span aria-hidden="true">/</span>
+        <a href="./categories.html">دسته‌بندی‌ها</a>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumb-category">انتخاب دسته‌بندی</span>
+      </nav>
+
+      <section class="category-hero" aria-labelledby="category-title">
+        <img
+          id="category-hero-image"
+          class="category-hero-image"
+          alt=""
+          hidden
+        />
+        <div class="category-hero-copy">
+          <span class="category-hero-kicker">مجموعه‌های تی برگ</span>
+          <h1 id="category-title">دسته‌بندی محصولات</h1>
+          <p id="category-description">
+            برای دیدن محصولات، یکی از دسته‌بندی‌ها را انتخاب کنید.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="category-selection"
+        aria-labelledby="category-selection-title"
+      >
+        <div class="category-selection-heading">
+          <span class="catalog-kicker">انتخاب کنید</span>
+          <h2 id="category-selection-title">انتخاب دسته‌بندی</h2>
+        </div>
+        <nav
+          id="category-tabs"
+          class="category-cards"
+          aria-label="دسته‌بندی محصولات"
+        ></nav>
+      </section>
+
+      <section class="category-catalog" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <span class="catalog-kicker">انتخاب‌شده برای شما</span>
+            <h2 id="catalog-title">محصولات</h2>
+          </div>
+          <p
+            id="category-status"
+            class="category-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+
+        <form id="category-controls" class="category-controls" role="search">
+          <div class="toolbar-search">
+            <label class="visually-hidden" for="category-search"
+              >جست‌وجو در محصولات</label
+            >
+            <input
+              id="category-search"
+              type="search"
+              placeholder="جست‌وجو در محصولات…"
+              autocomplete="off"
+            />
+          </div>
+          <div class="toolbar-field">
+            <label for="category-price-filter">فیلتر</label>
+            <select id="category-price-filter">
+              <option value="all">همه قیمت‌ها</option>
+              <option value="under-500000">تا ۵۰۰ هزار</option>
+              <option value="500000-1500000">۵۰۰ هزار تا ۱.۵ میلیون</option>
+              <option value="over-1500000">بالاتر از ۱.۵ میلیون</option>
+            </select>
+          </div>
+          <div class="toolbar-field">
+            <label for="category-sort">مرتب‌سازی</label>
+            <select id="category-sort">
+              <option value="newest">جدیدترین</option>
+              <option value="price_asc">قیمت: کم به زیاد</option>
+              <option value="price_desc">قیمت: زیاد به کم</option>
+              <option value="name_asc">نام محصول</option>
+            </select>
+          </div>
+          <label class="stock-filter" for="in-stock-only">
+            <input id="in-stock-only" type="checkbox" />
+            فقط موجودها
+          </label>
+        </form>
+
+        <div id="category-products" class="category-products-grid"></div>
+      </section>
+      <aside id="cart" class="cart" aria-label="سبد خرید">
+        <div class="cart-header"><h2>سبد خرید</h2><button type="button" id="close-cart" aria-label="بستن سبد خرید">×</button></div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer"><div>تعداد: <span id="total-items">0</span></div><div>مجموع: <span id="total-price">0</span></div></div>
+      </aside>
+      <button id="cart-reopen" class="cart-reopen" type="button" aria-label="باز کردن سبد خرید" aria-controls="cart" aria-expanded="false" hidden><span aria-hidden="true">🛒</span><span class="cart-reopen-count">۰</span></button>
+    </main>
+
+    <div data-site-footer></div>
+    <script type="module" src="./js/categories.js?v=20261201-02"></script>
+    <script src="./js/siteHeader.js?v=20261201-06" defer></script>
+    <script src="./js/footer.js" defer></script>
+  </body>
+</html>
