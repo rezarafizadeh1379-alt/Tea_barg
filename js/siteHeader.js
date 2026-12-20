@@ -29,8 +29,8 @@
       const accountMenuElement = mount.querySelector("#account-dropdown");
       console.log("ACCOUNT MENU ELEMENT:", accountMenuElement);
       const accountMenu = accountMenuElement;
-      if (!accountMenuElement) throw new Error('Account dropdown #account-dropdown was not found in fetched header.html');
       const renderAccountMenu = (currentSession) => {
+        if (!accountMenu) return;
         console.log("RENDER ACCOUNT MENU", !!currentSession);
         accountMenu.innerHTML = currentSession
           ? `

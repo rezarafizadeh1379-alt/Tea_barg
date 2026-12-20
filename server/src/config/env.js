@@ -22,10 +22,20 @@ function requireEnv(name) {
 
 export const env = {
   port: Number(process.env.PORT) || 3000,
-  supabaseUrl: requireEnv("SUPABASE_URL"),
+  // Accept both the project URL and a REST endpoint copied from the dashboard.
+  // Supabase clients add their own /rest/v1, /auth/v1, and /storage/v1 paths.
+  supabaseUrl: normalizeSupabaseUrl(requireEnv("SUPABASE_URL")),
   supabaseSecretKey: requireEnv("SUPABASE_SECRET_KEY"),
   supabaseAnonKey: process.env.SUPABASE_ANON_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim(),
 };
+
+function normalizeSupabaseUrl(value) {
+  const parsed = new URL(value);
+  parsed.pathname = parsed.pathname.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+  parsed.search = "";
+  parsed.hash = "";
+  return parsed.toString().replace(/\/$/, "");
+}
 
 try {
   const parsed = new URL(env.supabaseUrl);

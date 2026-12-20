@@ -31,3 +31,7 @@ The account API verifies the Supabase access token on every profile/order reques
 - `POST /api/admin/products/image` — authenticated product image upload. The `products` Supabase Storage bucket must exist and be public for returned image URLs to display.
 
 The frontend runs at Live Server port `5500`; that origin is allowed by the API CORS configuration. Additional origins can be added as comma-separated values in `FRONTEND_ORIGINS`.
+
+### macOS quick start
+
+From the project root, run `./start-dev.sh`. It serves the storefront on port `5500` and opens it in Chrome. If Node.js/npm and `server/.env` are configured, it also starts the API on port `3000`; otherwise it explains what is missing and still serves the static pages. To configure Supabase, copy `server/.env.example` to `server/.env` and provide the project URL and keys. Never commit `server/.env`.

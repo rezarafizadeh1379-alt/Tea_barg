@@ -20,6 +20,9 @@
 .site-footer * {
   box-sizing: border-box;
 }
+.site-footer a {
+  text-decoration: none;
+}
 .footer-shell {
   width: 100%;
   max-width: 1200px;
