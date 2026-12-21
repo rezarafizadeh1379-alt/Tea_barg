@@ -1,598 +1,712 @@
-@font-face {
-  font-family: "Vazirmatn";
-  src: url("../vazirmatn/Vazirmatn-VariableFont_wght.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
+/* ==========================================================
+   TE BARG — Tea Brewing page
+   Isolated stylesheet. Load after the site's global stylesheet.
+   ========================================================== */
 
-:root {
-  --tb-bg: #f7f1e7;
-  --tb-surface: #fffaf3;
-  --tb-text: #1e1d18;
-  --tb-muted: #59564e;
-  --tb-green: #4a7624;
-  --tb-green-dark: #315d1c;
-  --tb-green-soft: #edf2e5;
-  --tb-red: #b9302d;
-  --tb-red-dark: #922826;
-  --tb-red-soft: #fae9e5;
-  --tb-border: rgba(57, 55, 45, 0.1);
-  --tb-shadow: 0 8px 26px rgba(67, 55, 35, 0.08);
-  --tb-radius-lg: 28px;
-  --tb-radius-md: 20px;
-  --tb-radius-sm: 14px;
-  --tb-content-width: 930px;
-}
-
-* {
+#tea-brewing-page,
+#tea-brewing-page *,
+#tea-recommendations-page,
+#tea-recommendations-page * {
   box-sizing: border-box;
 }
-html {
-  scroll-behavior: smooth;
-}
-body {
-  margin: 0;
-  background: var(--tb-bg);
-  color: var(--tb-text);
-  font-family: "Vazirmatn", "IRANSans", Tahoma, Arial, sans-serif;
-}
-img {
-  display: block;
-  max-width: 100%;
-}
-a {
-  color: inherit;
-}
 
-.tea-brewing-page {
+#tea-brewing-page {
+  --tb-ink: #24251d;
+  --tb-green: #315b20;
+  --tb-green-dark: #244617;
+  --tb-leaf: #64813c;
+  --tb-cream: #fbf5eb;
+  --tb-cream-2: #f5ecdf;
+  --tb-line: #e8ddcb;
+  --tb-muted: #746b5d;
   width: 100%;
+  color: var(--tb-ink);
+  background: var(--tb-cream);
+  direction: rtl;
+  font-family: inherit;
+  line-height: 1.8;
   overflow: hidden;
 }
 
-/* ========================= HERO ========================= */
-.tea-brewing-hero {
+#tea-brewing-page img {
+  display: block;
+  max-width: 100%;
+}
+
+#tea-brewing-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#tea-brewing-page h1,
+#tea-brewing-page h2,
+#tea-brewing-page h3,
+#tea-brewing-page p {
+  margin-top: 0;
+}
+
+#tea-brewing-page .tea-brewing-hero {
   position: relative;
-  width: 100%;
-  min-height: 310px;
-  background: #e8dccb;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+  align-items: stretch;
+  min-height: clamp(300px, 31vw, 430px);
+  background: #eee2d0;
   isolation: isolate;
+  direction: ltr;
 }
 
-.tea-brewing-hero__image {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+#tea-brewing-page .tea-brewing-hero__image {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 100%;
+  overflow: hidden;
 }
 
-.tea-brewing-hero__img {
+#tea-brewing-page .tea-brewing-hero__img {
   width: 100%;
   height: 100%;
+  min-height: 300px;
   object-fit: cover;
   object-position: center;
 }
 
-.tea-brewing-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(247, 241, 231, 0.05) 22%,
-    rgba(247, 241, 231, 0.72) 61%,
-    rgba(247, 241, 231, 0.96) 88%
-  );
-  pointer-events: none;
-}
-
-.tea-brewing-hero__content {
-  width: min(1120px, calc(100% - 48px));
-  min-height: 310px;
-  margin: 0 auto;
-  padding: 48px 56px 44px 48%;
+#tea-brewing-page .tea-brewing-hero__content {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-start;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 72px) clamp(28px, 5vw, 76px);
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(255,255,255,.55), transparent 55%),
+    linear-gradient(90deg, #f3eadc 0%, #f8f0e5 100%);
   text-align: right;
-  position: relative;
-  z-index: 2;
+  direction: rtl;
 }
 
-.tea-brewing-hero__eyebrow {
-  position: relative;
+#tea-brewing-page .tea-brewing-hero__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  color: var(--tb-text);
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--tb-green);
   font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 5px;
+  font-weight: 700;
 }
 
-.tea-brewing-hero__eyebrow::after {
-  content: "🍃";
-  font-size: 16px;
+#tea-brewing-page .tea-brewing-hero__eyebrow::after {
+  content: "◆";
+  color: var(--tb-leaf);
+  font-size: 12px;
 }
 
-.tea-brewing-hero__title {
-  margin: 0;
-  font-size: clamp(36px, 4vw, 58px);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  font-weight: 800;
+#tea-brewing-page .tea-brewing-hero__title {
+  margin: 0 0 10px;
+  color: #24231d;
+  font-size: clamp(30px, 3.2vw, 48px);
+  font-weight: 900;
+  line-height: 1.35;
 }
 
-.tea-brewing-hero__description {
-  max-width: 430px;
-  margin: 12px 0 22px;
-  color: #33312c;
-  font-size: 18px;
+#tea-brewing-page .tea-brewing-hero__description {
+  max-width: 440px;
+  margin: 0 0 25px;
+  color: #403b32;
+  font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.9;
 }
 
-.tea-brewing-hero__button {
+#tea-brewing-page .tea-brewing-hero__button {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 20px 11px 14px;
+  justify-content: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 10px 24px;
   border-radius: 999px;
-  background: var(--tb-green);
   color: #fff;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 700;
-  box-shadow: 0 8px 18px rgba(74, 118, 36, 0.18);
-  transition:
-    transform 0.18s ease,
-    background-color 0.18s ease;
-}
-
-.tea-brewing-hero__button:hover {
-  transform: translateY(-2px);
-  background: var(--tb-green-dark);
-}
-
-.tea-brewing-hero__button-icon {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--tb-green-dark);
-  font-size: 11px;
-  padding-right: 1px;
-}
-
-.tea-brewing-steps__decor {
-  color: var(--tb-green);
+  background: var(--tb-green);
   font-size: 15px;
-  line-height: 1;
+  font-weight: 800;
+  box-shadow: 0 5px 14px rgba(49, 91, 32, .15);
+  transition: transform .2s ease, background .2s ease;
 }
 
-.tea-brewing-step__time {
-  position: absolute;
-  inset-inline-end: 10px;
-  bottom: 10px;
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #2a2923;
-  font-size: 11px;
-  font-weight: 600;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+#tea-brewing-page .tea-brewing-hero__button:hover {
+  background: var(--tb-green-dark);
+  transform: translateY(-2px);
 }
 
-.tea-brewing-tip-box__header-icon {
+#tea-brewing-page .tea-brewing-hero__button-icon {
   display: grid;
+  width: 25px;
+  height: 25px;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  font-size: 30px;
+  border-radius: 50%;
+  color: var(--tb-green);
+  background: #fff;
+  font-size: 11px;
 }
 
-.tea-brewing-tip-item__icon {
-  display: block;
-  width: 54px;
-  height: 54px;
-  margin: 0 auto 9px;
-  font-size: 42px;
-  line-height: 54px;
+#tea-brewing-page .tea-brewing-steps,
+#tea-brewing-page .tea-recommendations {
+  width: min(1200px, calc(100% - 64px));
+  margin-inline: auto;
 }
 
-/* ========================= STEPS ========================= */
-.tea-brewing-steps {
-  width: min(var(--tb-content-width), calc(100% - 48px));
-  margin: 0 auto;
-  padding: 34px 0 36px;
+#tea-brewing-page .tea-brewing-steps {
+  padding-top: 28px;
 }
 
-.tea-brewing-steps__header {
+#tea-brewing-page .tea-brewing-steps__header,
+#tea-brewing-page .tea-recommendations__heading {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 28px;
-}
-
-.tea-brewing-steps__line {
-  width: 58px;
-  height: 1px;
-  background: #b5b1a7;
-}
-
-.tea-brewing-steps__leaf {
-  color: var(--tb-green);
-  font-size: 11px;
-  transform: rotate(45deg);
-}
-
-.tea-brewing-steps__title {
-  margin: 0;
-  font-size: clamp(22px, 2.4vw, 30px);
-  line-height: 1.25;
-  font-weight: 800;
-}
-
-.tea-brewing-steps__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-  direction: rtl;
-  position: relative;
-}
-
-.tea-brewing-step {
-  min-width: 0;
-  background: rgba(255, 250, 243, 0.86);
-  border: 1px solid rgba(60, 55, 45, 0.08);
-  border-radius: var(--tb-radius-md);
-  overflow: visible;
-  box-shadow: var(--tb-shadow);
-}
-
-.tea-brewing-step__image {
-  position: relative;
-  aspect-ratio: 1.55 / 1;
-  overflow: hidden;
-  border-radius: var(--tb-radius-md) var(--tb-radius-md) 0 0;
-}
-
-.tea-brewing-step__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tea-brewing-step__number {
-  position: absolute;
-  top: -11px;
-  inset-inline-start: 10px;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--tb-green);
-  border: 3px solid var(--tb-surface);
-  color: #fff;
-  font-family: Arial, sans-serif;
-  font-size: 18px;
-  font-weight: 800;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-}
-
-.tea-brewing-step__content {
-  padding: 14px 14px 16px;
+  margin-bottom: 22px;
   text-align: center;
 }
 
-.tea-brewing-step__title {
+#tea-brewing-page .tea-brewing-steps__title,
+#tea-brewing-page .tea-recommendations__title {
   margin: 0;
-  font-size: 18px;
-  line-height: 1.55;
-  font-weight: 800;
+  color: #25251f;
+  font-size: clamp(21px, 2vw, 29px);
+  font-weight: 900;
+  line-height: 1.5;
 }
 
-.tea-brewing-step__description {
-  margin: 7px 0 0;
-  color: var(--tb-muted);
+#tea-brewing-page .tea-brewing-steps__decor {
+  color: var(--tb-leaf);
+  font-size: 23px;
+  line-height: 1;
+}
+
+#tea-brewing-page .tea-brewing-steps__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  direction: rtl;
+}
+
+#tea-brewing-page .tea-brewing-step {
+  min-width: 0;
+  overflow: visible;
+  border: 1px solid rgba(115, 91, 55, .08);
+  border-radius: 17px;
+  background: linear-gradient(180deg, #fffaf2, #f7efe4);
+  box-shadow: 0 5px 16px rgba(76, 57, 31, .06);
+}
+
+#tea-brewing-page .tea-brewing-step__image {
+  position: relative;
+  aspect-ratio: 1.45 / 1;
+  overflow: visible;
+  border-radius: 16px 16px 13px 13px;
+}
+
+#tea-brewing-page .tea-brewing-step__img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+#tea-brewing-page .tea-brewing-step__number {
+  position: absolute;
+  top: -13px;
+  right: 12px;
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 3px solid #f8f2e8;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--tb-green);
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 3px 8px rgba(0,0,0,.12);
+}
+
+#tea-brewing-page .tea-brewing-step__content {
+  padding: 10px 13px 16px;
+  text-align: center;
+}
+
+#tea-brewing-page .tea-brewing-step__title {
+  margin: 0 0 5px;
+  color: #24231e;
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+#tea-brewing-page .tea-brewing-step__description {
+  margin: 0;
+  color: #514a40;
   font-size: 13px;
   line-height: 1.9;
 }
 
-.tea-brewing-step {
-  position: relative;
+#tea-brewing-page .tea-recommendations-page {
+  padding-top: 28px;
 }
 
-.tea-brewing-step:not(:last-child)::after {
-  content: "‹";
-  position: absolute;
-  top: 50%;
-  inset-inline-start: -18px;
-  transform: translateY(-55%);
-  z-index: 4;
+#tea-brewing-page .tea-recommendations {
+  padding-bottom: 24px;
+}
+
+#tea-brewing-page .tea-recommendations__heading {
+  margin-bottom: 8px;
+}
+
+#tea-brewing-page .tea-recommendations__ornament {
+  flex: 0 0 42px;
+  width: 42px;
+  color: var(--tb-leaf);
+}
+
+#tea-brewing-page .tea-recommendations__ornament svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#tea-brewing-page .tea-recommendations__intro {
+  margin: 0 auto 20px;
+  color: #514a40;
+  font-size: 14px;
+  text-align: center;
+}
+
+#tea-brewing-page .tea-recommendations__grid {
   display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  color: var(--tb-green);
-  font-size: 30px;
-  line-height: 1;
-  pointer-events: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  direction: rtl;
+  align-items: start;
 }
 
-/* ========================= GOOD / BAD ========================= */
-.tea-brewing-tips {
-  width: min(var(--tb-content-width), calc(100% - 48px));
-  margin: 0 auto;
-  padding: 4px 0 54px;
+#tea-brewing-page .tea-product-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(115, 91, 55, .12);
+  border-radius: 16px;
+  background: #fbf5ec;
+  box-shadow: 0 5px 15px rgba(76, 57, 31, .06);
+  text-align: center;
 }
 
-.tea-brewing-tips__container {
+#tea-brewing-page .tea-product-card__media {
+  width: 100%;
+  aspect-ratio: 2.45 / 1;
+  overflow: hidden;
+  background: #e8ddca;
+}
+
+#tea-brewing-page .tea-product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+#tea-brewing-page .tea-product-card:hover .tea-product-card__image {
+  transform: scale(1.035);
+}
+
+#tea-brewing-page .tea-product-card__body {
+  padding: 9px 14px 14px;
+}
+
+#tea-brewing-page .tea-product-card__title {
+  margin: 0 0 3px;
+  color: #25231e;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+#tea-brewing-page .tea-product-card__description {
+  min-height: 27px;
+  margin: 0 0 10px;
+  color: #4d463d;
+  font-size: 13px;
+}
+
+#tea-brewing-page .tea-product-card__details {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 0 10px;
+  border-top: 1px solid #e8dece;
+}
+
+#tea-brewing-page .tea-product-card__detail {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  color: #2f3f25;
+  line-height: 1.45;
+}
+
+#tea-brewing-page .tea-product-card__detail-icon {
+  width: 25px;
+  height: 25px;
+  margin-bottom: 2px;
+  fill: none;
+  stroke: var(--tb-green);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#tea-brewing-page .tea-product-card__spoon-icon {
+  width: 29px;
+}
+
+#tea-brewing-page .tea-product-card__detail-label {
+  color: #504a40;
+  font-size: 12px;
+}
+
+#tea-brewing-page .tea-product-card__detail-value {
+  color: #28271f;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+#tea-brewing-page .tea-product-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 34px;
+  margin-top: 2px;
+  padding: 4px 17px;
+  border: 1px solid #435b34;
+  border-radius: 999px;
+  color: #304c25;
+  background: #fffaf2;
+  font-size: 13px;
+  font-weight: 700;
+  transition: color .2s ease, background .2s ease;
+}
+
+#tea-brewing-page .tea-product-card__link:hover {
+  color: #fff;
+  background: var(--tb-green);
+}
+
+#tea-brewing-page .tea-product-card__link svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#tea-brewing-page .tea-brewing-tips {
+  width: min(1200px, calc(100% - 64px));
+  margin: 4px auto 34px;
+}
+
+#tea-brewing-page .tea-brewing-tips__container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   direction: ltr;
 }
 
-.tea-brewing-tip-box {
-  position: relative;
-  border-radius: 24px;
-  padding: 24px 24px 23px;
-  min-height: 190px;
-  overflow: hidden;
-}
-
-.tea-brewing-tip-box--good {
-  background: linear-gradient(135deg, #f1f5e9 0%, #e8eedc 100%);
-  border: 1px solid rgba(74, 118, 36, 0.08);
+#tea-brewing-page .tea-brewing-tip-box {
+  min-width: 0;
+  padding: 16px 18px 18px;
+  border-radius: 22px;
   direction: rtl;
 }
 
-.tea-brewing-tip-box--bad {
-  background: linear-gradient(135deg, #f9ece8 0%, #f5e2dd 100%);
-  border: 1px solid rgba(185, 48, 45, 0.08);
-  direction: rtl;
+#tea-brewing-page .tea-brewing-tip-box--bad {
+  background: linear-gradient(135deg, #f8e6e1, #f4e3df);
 }
 
-.tea-brewing-tip-box__header {
+#tea-brewing-page .tea-brewing-tip-box--good {
+  background: linear-gradient(135deg, #f0f0df, #e9ecd9);
+}
+
+#tea-brewing-page .tea-brewing-tip-box__header {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 10px;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
 }
 
-.tea-brewing-tip-box__badge {
-  flex: 0 0 auto;
-  width: 37px;
-  height: 37px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  font-size: 25px;
-  font-weight: 800;
+#tea-brewing-page .tea-brewing-tip-box__header-icon {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
 }
 
-.tea-brewing-tip-box--good .tea-brewing-tip-box__badge {
-  background: var(--tb-green);
-}
-.tea-brewing-tip-box--bad .tea-brewing-tip-box__badge {
-  background: var(--tb-red);
-}
-
-.tea-brewing-tip-box__title {
+#tea-brewing-page .tea-brewing-tip-box__title {
   margin: 0;
-  font-size: 22px;
-  line-height: 1.35;
-  font-weight: 800;
+  color: #30491f;
+  font-size: 19px;
+  font-weight: 900;
 }
 
-.tea-brewing-tip-box--good .tea-brewing-tip-box__title {
-  color: var(--tb-green-dark);
-}
-.tea-brewing-tip-box--bad .tea-brewing-tip-box__title {
-  color: var(--tb-red-dark);
+#tea-brewing-page .tea-brewing-tip-box--bad .tea-brewing-tip-box__title {
+  color: #8b2927;
 }
 
-.tea-brewing-tip-box__items {
+#tea-brewing-page .tea-brewing-tip-box__items {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
-.tea-brewing-tip-item {
+#tea-brewing-page .tea-brewing-tip-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
   min-width: 0;
   text-align: center;
 }
 
-/* ========================= RESPONSIVE ========================= */
+#tea-brewing-page .tea-brewing-tip-item__icon {
+  width: 54px;
+  height: 54px;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.48);
+  object-fit: contain;
+}
+
+#tea-brewing-page .tea-brewing-tip-item__text {
+  margin: 0;
+  color: #29271f;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+/* Keyboard focus and reduced motion */
+#tea-brewing-page a:focus-visible {
+  outline: 3px solid #9a743c;
+  outline-offset: 3px;
+}
+
 @media (max-width: 900px) {
-  .tea-brewing-hero__content {
-    width: calc(100% - 32px);
-    padding-inline: 34px;
-    padding-left: 46%;
+  #tea-brewing-page .tea-brewing-hero {
+    grid-template-columns: 1fr 1fr;
+    min-height: 290px;
   }
 
-  .tea-brewing-steps,
-  .tea-brewing-tips {
-    width: min(var(--tb-content-width), calc(100% - 32px));
+  #tea-brewing-page .tea-brewing-hero__content {
+    padding: 26px;
   }
 
-  .tea-brewing-steps__grid {
+  #tea-brewing-page .tea-brewing-steps,
+  #tea-brewing-page .tea-recommendations,
+  #tea-brewing-page .tea-brewing-tips {
+    width: min(100% - 40px, 760px);
+  }
+
+  #tea-brewing-page .tea-brewing-steps__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  #tea-brewing-page .tea-recommendations__grid {
     gap: 16px;
   }
 
-  .tea-brewing-step:not(:last-child)::after {
-    display: none;
+  #tea-brewing-page .tea-product-card__body {
+    padding-inline: 9px;
   }
-  .tea-brewing-tips__container {
-    gap: 16px;
+
+  #tea-brewing-page .tea-product-card__title {
+    font-size: 17px;
   }
 }
 
-@media (max-width: 640px) {
-  .tea-brewing-hero {
-    min-height: 390px;
+@media (max-width: 600px) {
+  #tea-brewing-page {
+    overflow: hidden;
+  }
+
+  #tea-brewing-page .tea-brewing-hero {
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    min-height: 0;
   }
 
-  .tea-brewing-hero::after {
-    background: linear-gradient(
-      180deg,
-      rgba(247, 241, 231, 0.03) 0%,
-      rgba(247, 241, 231, 0.2) 32%,
-      rgba(247, 241, 231, 0.94) 75%,
-      rgba(247, 241, 231, 0.99) 100%
-    );
-  }
-
-  .tea-brewing-hero__content {
+  #tea-brewing-page .tea-brewing-hero__image {
+    order: 2;
     width: 100%;
-    min-height: auto;
-    padding: 180px 20px 28px;
-    text-align: center;
+    height: auto;
+  }
+
+  #tea-brewing-page .tea-brewing-hero__img {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.65 / 1;
+    object-fit: cover;
+  }
+
+  #tea-brewing-page .tea-brewing-hero__content {
+    order: 1;
     align-items: center;
+    padding: 24px 20px 20px;
+    text-align: center;
   }
 
-  .tea-brewing-hero__title {
-    font-size: 36px;
+  #tea-brewing-page .tea-brewing-hero__title {
+    font-size: 29px;
   }
-  .tea-brewing-hero__description {
-    max-width: 360px;
-    font-size: 15px;
-    line-height: 1.8;
-    margin: 10px 0 18px;
-  }
-  .tea-brewing-hero__button {
+
+  #tea-brewing-page .tea-brewing-hero__description {
+    margin-bottom: 16px;
     font-size: 14px;
-    padding: 10px 15px 10px 11px;
   }
 
-  .tea-brewing-steps {
-    padding-top: 28px;
-  }
-  .tea-brewing-steps__header {
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-  .tea-brewing-steps__line {
-    width: 28px;
-  }
-  .tea-brewing-steps__title {
-    font-size: 22px;
-  }
-
-  .tea-brewing-steps__grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .tea-brewing-step {
-    border-radius: 18px;
-  }
-  .tea-brewing-step__image {
-    border-radius: 18px 18px 0 0;
-  }
-  .tea-brewing-step__content {
-    padding: 13px 15px 16px;
-  }
-  .tea-brewing-step__title {
-    font-size: 17px;
-  }
-  .tea-brewing-step__description {
+  #tea-brewing-page .tea-brewing-hero__button {
+    min-height: 43px;
+    padding-inline: 20px;
     font-size: 13px;
   }
 
-  .tea-brewing-tips {
-    padding-top: 0;
-    padding-bottom: 30px;
+  #tea-brewing-page .tea-brewing-steps,
+  #tea-brewing-page .tea-recommendations,
+  #tea-brewing-page .tea-brewing-tips {
+    width: calc(100% - 28px);
   }
-  .tea-brewing-tips__container {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .tea-brewing-tip-box {
-    min-height: 0;
-    padding: 21px 17px 20px;
-    border-radius: 22px;
-  }
-  .tea-brewing-tip-box__title {
-    font-size: 20px;
-  }
-  .tea-brewing-tip-box__items {
-    gap: 8px;
-  }
-}
 
-@media (max-width: 390px) {
-  .tea-brewing-hero__title {
-    font-size: 31px;
+  #tea-brewing-page .tea-brewing-steps {
+    padding-top: 23px;
   }
-  .tea-brewing-tip-box__title {
-    font-size: 18px;
+
+  #tea-brewing-page .tea-brewing-steps__header,
+  #tea-brewing-page .tea-recommendations__heading {
+    gap: 8px;
+    margin-bottom: 16px;
   }
-  .tea-brewing-tip-item__text {
+
+  #tea-brewing-page .tea-brewing-steps__title,
+  #tea-brewing-page .tea-recommendations__title {
+    font-size: 19px;
+  }
+
+  #tea-brewing-page .tea-brewing-steps__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 12px;
+  }
+
+  #tea-brewing-page .tea-brewing-step__image {
+    aspect-ratio: 1.18 / 1;
+  }
+
+  #tea-brewing-page .tea-brewing-step__number {
+    width: 35px;
+    height: 35px;
+    top: -10px;
+    right: 8px;
+    font-size: 16px;
+  }
+
+  #tea-brewing-page .tea-brewing-step__content {
+    padding: 8px 8px 12px;
+  }
+
+  #tea-brewing-page .tea-brewing-step__title {
+    font-size: 15px;
+  }
+
+  #tea-brewing-page .tea-brewing-step__description {
+    font-size: 11px;
+  }
+
+  #tea-brewing-page .tea-recommendations-page {
+    padding-top: 24px;
+  }
+
+  #tea-brewing-page .tea-recommendations__ornament {
+    flex-basis: 25px;
+    width: 25px;
+  }
+
+  #tea-brewing-page .tea-recommendations__intro {
+    margin-bottom: 15px;
+    font-size: 12px;
+  }
+
+  #tea-brewing-page .tea-recommendations__grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    width: min(100%, 390px);
+    margin-inline: auto;
+  }
+
+  #tea-brewing-page .tea-product-card__media {
+    aspect-ratio: 2.35 / 1;
+  }
+
+  #tea-brewing-page .tea-product-card__title {
+    font-size: 19px;
+  }
+
+  #tea-brewing-page .tea-product-card__description {
+    font-size: 13px;
+  }
+
+  #tea-brewing-page .tea-brewing-tips {
+    margin-top: 0;
+    margin-bottom: 24px;
+  }
+
+  #tea-brewing-page .tea-brewing-tips__container {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  #tea-brewing-page .tea-brewing-tip-box {
+    padding: 14px 12px;
+    border-radius: 17px;
+  }
+
+  #tea-brewing-page .tea-brewing-tip-box__title {
+    font-size: 17px;
+  }
+
+  #tea-brewing-page .tea-brewing-tip-item__icon {
+    width: 47px;
+    height: 47px;
+  }
+
+  #tea-brewing-page .tea-brewing-tip-item__text {
     font-size: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .tea-brewing-hero__button {
-    transition: none;
-  }
-}
-
-.tea-product-card__detail-icon {
-  width: 23px;
-  height: 23px;
-}
-
-.tea-product-card__detail-label {
-  font-size: 12px;
-}
-
-.tea-product-card__detail-value {
-  font-size: 15px;
-}
-
-.tea-product-card__link {
-  min-height: 37px;
-  width: min(100%, 190px);
-  font-size: 13px;
-}
-
-@media (max-width: 360px) {
-  .tea-recommendations {
-    width: calc(100% - 22px);
-  }
-
-  .tea-product-card__detail {
-    padding-inline: 2px;
-  }
-
-  .tea-product-card__detail-label {
-    font-size: 11px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tea-product-card,
-  .tea-product-card__image,
-  .tea-product-card__link,
-  .tea-product-card__link svg {
-    transition: none;
+  #tea-brewing-page *,
+  #tea-brewing-page *::before,
+  #tea-brewing-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
