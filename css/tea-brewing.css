@@ -554,3 +554,45 @@ a {
     transition: none;
   }
 }
+
+.tea-product-card__detail-icon {
+  width: 23px;
+  height: 23px;
+}
+
+.tea-product-card__detail-label {
+  font-size: 12px;
+}
+
+.tea-product-card__detail-value {
+  font-size: 15px;
+}
+
+.tea-product-card__link {
+  min-height: 37px;
+  width: min(100%, 190px);
+  font-size: 13px;
+}
+
+@media (max-width: 360px) {
+  .tea-recommendations {
+    width: calc(100% - 22px);
+  }
+
+  .tea-product-card__detail {
+    padding-inline: 2px;
+  }
+
+  .tea-product-card__detail-label {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tea-product-card,
+  .tea-product-card__image,
+  .tea-product-card__link,
+  .tea-product-card__link svg {
+    transition: none;
+  }
+}

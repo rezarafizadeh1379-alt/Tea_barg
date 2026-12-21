@@ -46,7 +46,7 @@ form.addEventListener("submit", async (event) => {
     }
 
     const response = await fetch(
-      "http://localhost:3000/api/admin/test",
+      `${window.ADMIN_API_BASE_URL || window.STORE_API_BASE_URL || ""}/api/admin/test`,
       {
         headers: {
           Authorization:

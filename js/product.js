@@ -1,7 +1,7 @@
 import { productPriceMarkup } from "./priceDisplay.js";
 const root = document.querySelector("#product-detail");
 const slug = new URLSearchParams(window.location.search).get("slug");
-const API_BASE_URL = window.STORE_API_BASE_URL || "http://localhost:3000";
+const API_BASE_URL = window.STORE_API_BASE_URL || "";
 const cart = document.querySelector("#cart");
 const cartItems = document.querySelector("#cart-items");
 const totalItems = document.querySelector("#total-items");

@@ -26,7 +26,7 @@ export const env = {
   // Supabase clients add their own /rest/v1, /auth/v1, and /storage/v1 paths.
   supabaseUrl: normalizeSupabaseUrl(requireEnv("SUPABASE_URL")),
   supabaseSecretKey: requireEnv("SUPABASE_SECRET_KEY"),
-  supabaseAnonKey: process.env.SUPABASE_ANON_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim(),
+  supabaseAnonKey: requireEnv("SUPABASE_ANON_KEY"),
 };
 
 function normalizeSupabaseUrl(value) {

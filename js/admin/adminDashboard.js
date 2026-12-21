@@ -58,7 +58,7 @@ document.querySelector("#save-banner")?.addEventListener("click", async () => {
     }
     const uploadFile = await optimizeBannerImage(selectedBanner);
     if (uploadFile.size > 10 * 1024 * 1024) throw new Error("Image must be smaller than 10 MB.");
-    const apiBase = window.ADMIN_API_BASE_URL || "http://localhost:3000";
+    const apiBase = window.ADMIN_API_BASE_URL || window.STORE_API_BASE_URL || "";
     bannerMessage.textContent = "Uploading banner...";
     const response = await fetch(`${apiBase}/api/admin/banner/hero`, {
       method: "POST",
@@ -87,7 +87,7 @@ async function checkAdminAccess() {
 
     emailElement.textContent = user.email || "";
 
-    const apiBase = window.ADMIN_API_BASE_URL || "http://localhost:3000";
+    const apiBase = window.ADMIN_API_BASE_URL || window.STORE_API_BASE_URL || "";
     const response = await fetch(`${apiBase}/api/admin/test`, {
       headers: {
         Authorization: `Bearer ${session.access_token}`,

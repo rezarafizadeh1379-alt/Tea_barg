@@ -799,7 +799,7 @@ async function loadActiveDiscount() {
   );
   const campaignTitle = document.querySelector("#discount-campaign-title");
   try {
-    const apiBase = window.STORE_API_BASE_URL || "http://localhost:3000";
+    const apiBase = window.STORE_API_BASE_URL || "";
     const response = await fetch(`${apiBase}/api/discounts/active`, {
       cache: "no-store",
     });
@@ -863,7 +863,7 @@ async function init() {
 
   const heroBanner = document.querySelector("#hero-banner");
   try {
-    const apiBase = window.STORE_API_BASE_URL || "http://localhost:3000";
+    const apiBase = window.STORE_API_BASE_URL || "";
     const response = await fetch(`${apiBase}/api/banners/hero`, {
       cache: "no-store",
     });

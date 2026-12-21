@@ -1,6 +1,6 @@
 import supabase from "./adminSupabase.js";
 
-const API_BASE_URL = window.ADMIN_API_BASE_URL || "http://localhost:3000";
+const API_BASE_URL = window.ADMIN_API_BASE_URL || window.STORE_API_BASE_URL || "";
 
 const form = document.querySelector("#product-form");
 const message = document.querySelector("#product-message");

@@ -12,10 +12,11 @@ import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 
 const app = express();
 
-const allowedOrigins = new Set([
-  "http://127.0.0.1:5500",
-  "http://localhost:5500",
-]);
+const allowedOrigins = new Set();
+if (process.env.NODE_ENV !== "production") {
+  allowedOrigins.add("http://127.0.0.1:5500");
+  allowedOrigins.add("http://localhost:5500");
+}
 if (process.env.FRONTEND_ORIGINS) {
   process.env.FRONTEND_ORIGINS.split(",").map((origin) => origin.trim()).filter(Boolean).forEach((origin) => allowedOrigins.add(origin));
 }
@@ -26,7 +27,7 @@ if (process.env.FRONTEND_ORIGINS) {
 
 app.use((req, res, next) => {
   const origin = req.headers.origin;
-  const isLocalDevelopmentOrigin = /^https?:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin || "");
+  const isLocalDevelopmentOrigin = process.env.NODE_ENV !== "production" && /^https?:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin || "");
 
   if (origin && (allowedOrigins.has(origin) || isLocalDevelopmentOrigin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);

@@ -1,6 +1,6 @@
 import supabase from "./adminSupabase.js";
 
-const API_BASE = window.ADMIN_API_BASE_URL || "http://localhost:3000";
+const API_BASE = window.ADMIN_API_BASE_URL || window.STORE_API_BASE_URL || "";
 const panel = document.querySelector("#discounts-page");
 const form = document.querySelector("#discounts-form");
 const percentInput = document.querySelector("#discount-percent");

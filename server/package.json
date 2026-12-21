@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "start": "node launch-with-proxy.cjs server.js",
+    "start": "node server.js",
     "dev": "node launch-with-proxy.cjs --watch server.js"
   },
   "dependencies": {

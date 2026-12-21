@@ -6,7 +6,7 @@ const status = document.querySelector("#all-products-status");
 const categoriesElement = document.querySelector("#all-products-categories");
 const searchInput = document.querySelector("#all-products-search");
 const cartCount = document.querySelector(".cart-count");
-const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "";
 
 let selectedCategoryId = "all";
 let allProducts = [];

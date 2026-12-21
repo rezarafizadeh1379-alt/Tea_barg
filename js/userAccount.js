@@ -1,6 +1,6 @@
 import supabase from "./admin/adminSupabase.js";
 
-const API = `${window.STORE_API_BASE_URL || "http://localhost:3000"}/api/account`;
+const API = `${window.STORE_API_BASE_URL || ""}/api/account`;
 const ADDRESS_KEY = "teabarg-selected-address";
 const authSection = document.querySelector("#auth-section");
 const accountSection = document.querySelector("#account-section");
