@@ -1,4 +1,5 @@
 import { productPriceMarkup } from "./priceDisplay.js";
+import { initCartPanel, renderCartContents } from "./cartPanel.js";
 import Products from "../models/Products.js";
 
 import { fetchProducts, fetchCategoryData } from "../utils/httpReq.js";
@@ -11,13 +12,9 @@ const categoryNav = document.querySelector("#category-nav");
 
 const categoryProducts = document.querySelector("#category-products");
 
-const cart = document.querySelector("#cart");
+const { openCart } = initCartPanel();
 
 const cartItems = document.querySelector("#cart-items");
-
-const totalItems = document.querySelector("#total-items");
-
-const totalPrice = document.querySelector("#total-price");
 
 let cartCount = null;
 document.addEventListener("site-header:loaded", () => {
@@ -35,20 +32,6 @@ function updateCartBadgeFromStorage() {
   } catch {}
 }
 
-function goToCartPage(event) {
-  if (event) event.preventDefault();
-  window.location.href = "./cart.html";
-}
-
-let cartButton = null;
-document.addEventListener("site-header:loaded", () => {
-  cartButton = document.querySelector(".cart-btn");
-  cartButton?.addEventListener("click", goToCartPage);
-});
-
-const closeCartButton = document.querySelector("#close-cart");
-const reopenCartButton = document.querySelector("#cart-reopen");
-const reopenCartCount = document.querySelector(".cart-reopen-count");
 let searchButton = null;
 let searchForm = null;
 let searchInput = null;
@@ -224,147 +207,13 @@ function handleAddToCart(product) {
 
 function updateCart() {
   const cartData = getCartData();
-
-  updateCartCount(cartData);
-
   renderCart(cartData);
   window.dispatchEvent(new CustomEvent("cart:updated", { detail: { cart: cartData } }));
 }
 
-// ===============================
-// UPDATE CART COUNT
-// ===============================
-
-function updateCartCount(cartData) {
-  const quantity = cartData.reduce(
-    (total, product) => total + (Number(product.quantity) || 0),
-    0,
-  );
-
-  cartCount = document.querySelector(".header-actions .cart-count");
-  if (cartCount) cartCount.textContent = quantity.toLocaleString("fa-IR");
-
-  if (reopenCartCount)
-    reopenCartCount.textContent = quantity.toLocaleString("fa-IR");
-}
-
-// ===============================
-// RENDER CART
-// ===============================
-
 function renderCart(cartData) {
-  if (!cartItems) {
-    return;
-  }
-
-  if (!cartData.length) {
-    cartItems.innerHTML = `
-      <div class="empty-cart"><p>سبد خرید شما خالی است</p><a href="./allProducts.html">مشاهده محصولات</a></div>
-    `;
-
-    if (totalItems) {
-      totalItems.textContent = "0";
-    }
-
-    if (totalPrice) {
-      totalPrice.textContent = "0";
-    }
-
-    return;
-  }
-
-  cartItems.innerHTML = cartData
-    .map((product) => {
-      const image =
-        product.imageUrl || product.image_url || product.image || "";
-
-      const name = product.name || product.title || "محصول";
-
-      const price = Number(product.price) || 0;
-
-      const quantity = Number(product.quantity) || 1;
-
-      return `
-          <div
-            class="cart-item"
-            data-id="${product.id}"
-          >
-
-            <img
-              src="${image}"
-              alt="${name}"
-            />
-
-            <div
-              class="cart-item-info"
-            >
-
-              <div
-                class="cart-item-name"
-              >
-                ${name}
-              </div>
-
-              <div class="cart-item-price">${productPriceMarkup(product)}</div>
-
-            </div>
-
-            <div
-              class="quantity"
-            >
-
-              <button
-                type="button"
-                data-action="decrease"
-                data-id="${product.id}"
-              >
-                −
-              </button>
-
-              <span
-                class="quantity-number"
-              >
-                ${quantity}
-              </span>
-
-              <button
-                type="button"
-                data-action="increase"
-                data-id="${product.id}"
-              >
-                +
-              </button>
-
-            </div>
-
-          </div>
-        `;
-    })
-    .join("");
-
-  const itemsCount = cartData.reduce(
-    (total, product) => total + (Number(product.quantity) || 0),
-    0,
-  );
-
-  const priceTotal = cartData.reduce(
-    (total, product) =>
-      total + (Number(product.price) || 0) * (Number(product.quantity) || 0),
-    0,
-  );
-
-  if (totalItems) {
-    totalItems.textContent = itemsCount;
-  }
-
-  if (totalPrice) {
-    totalPrice.textContent = priceTotal.toLocaleString("fa-IR");
-  }
+  renderCartContents(cartData);
 }
-
-// ===============================
-// UPDATE CART QUANTITY
-// ===============================
 
 function updateCartQuantity(productId, action) {
   const cartData = getCartData();
@@ -407,50 +256,6 @@ cartItems?.addEventListener("click", (event) => {
 
   updateCartQuantity(button.dataset.id, button.dataset.action);
 });
-
-// ===============================
-// OPEN CART
-// ===============================
-
-function openCart() {
-  if (!cart) {
-    return;
-  }
-
-  cart.classList.add("active");
-  if (reopenCartButton) reopenCartButton.hidden = true;
-  reopenCartButton?.setAttribute("aria-expanded", "true");
-}
-
-// ===============================
-// CLOSE CART
-// ===============================
-
-function closeCart() {
-  if (!cart) {
-    return;
-  }
-
-  cart.classList.remove("active");
-  if (reopenCartButton) reopenCartButton.hidden = false;
-  reopenCartButton?.setAttribute("aria-expanded", "false");
-}
-
-// ===============================
-// CART BUTTON
-// ===============================
-
-closeCartButton?.addEventListener("click", closeCart);
-reopenCartButton?.addEventListener("click", openCart);
-
-function syncCartVisibility() {
-  const isOpen = cart?.classList.contains("active") ?? false;
-  if (reopenCartButton) reopenCartButton.hidden = isOpen;
-  reopenCartButton?.setAttribute("aria-expanded", String(isOpen));
-}
-
-// Choose one visible cart control on every page load, including after refresh.
-syncCartVisibility();
 
 function resetSearchResults() {
   activeSearchRequest += 1;

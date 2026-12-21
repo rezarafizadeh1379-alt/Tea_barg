@@ -1,6 +1,7 @@
 import supabase from "../config/supabaseClient.js";
 import { mapProductDetail, mapProductList } from "../utils/productMapper.js";
 import { applyActiveDiscounts } from "./adminDiscountService.js";
+import { getBrewingProfile } from "./brewingService.js";
 
 const PRODUCT_LIST_SELECT = `
   id,
@@ -173,7 +174,20 @@ export async function getProductBySlug(slug) {
   }
 
   const [product] = await applyActiveDiscounts([mapProductDetail(data)]);
-  return product;
+  const profile = await getBrewingProfile(product.id);
+  return {
+    ...product,
+    brewing: profile
+      ? {
+          method: profile.brewing_method ?? null,
+          recommendedTeaGrams: profile.recommended_tea_grams,
+          recommendedBrewingMinutes: profile.recommended_brewing_minutes,
+          recommendedWaterTemperature: profile.recommended_water_temperature,
+          recommendedServings: profile.recommended_servings,
+          brewingDescription: profile.brewing_description,
+        }
+      : null,
+  };
 }
 
 export async function getRelatedProducts({

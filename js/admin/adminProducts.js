@@ -28,11 +28,48 @@ const cancelEditButton = document.querySelector("#cancel-edit-button");
 const productsList = document.querySelector("#admin-products-list");
 
 const productsListMessage = document.querySelector("#products-list-message");
+const brewingEnabledInput = document.querySelector("#brewing-enabled");
+const brewingFields = document.querySelector("#brewing-fields");
 const categoriesList = document.querySelector("#admin-categories-list");
 const categoriesMessage = document.querySelector("#admin-categories-message");
 
 let editingProductId = null;
 let editingProductImageUrl = "";
+
+brewingEnabledInput?.addEventListener("change", () => {
+  brewingFields.hidden = !brewingEnabledInput.checked;
+});
+
+async function loadBrewingFields(productId) {
+  if (!productId) {
+    brewingEnabledInput.checked = false;
+    brewingFields.hidden = true;
+    return;
+  }
+  try {
+    const response = await adminFetch(`/api/admin/products/${productId}/brewing-profile`);
+    const result = await readJson(response);
+    if (!response.ok) throw new Error(result.message || "Could not load brewing settings");
+    const p = result.profile;
+    brewingEnabledInput.checked = Boolean(p);
+    brewingFields.hidden = !p;
+    if (!p) {
+      ["#brewing-method", "#brewing-grams", "#brewing-minutes", "#brewing-temperature", "#brewing-servings", "#brewing-description", "#brewing-order"].forEach((selector) => {
+        document.querySelector(selector).value = "";
+      });
+      return;
+    }
+    document.querySelector("#brewing-method").value = p.brewing_method ?? "";
+    document.querySelector("#brewing-grams").value = p.recommended_tea_grams ?? "";
+    document.querySelector("#brewing-minutes").value = p.recommended_brewing_minutes ?? "";
+    document.querySelector("#brewing-temperature").value = p.recommended_water_temperature ?? "";
+    document.querySelector("#brewing-servings").value = p.recommended_servings ?? "";
+    document.querySelector("#brewing-description").value = p.brewing_description ?? "";
+    document.querySelector("#brewing-order").value = p.display_order ?? "";
+  } catch (error) {
+    setMessage(error.message || "Could not load brewing settings.");
+  }
+}
 
 /* =========================
    MESSAGE
@@ -360,6 +397,7 @@ async function createCategoryFromProductForm() {
 ========================= */
 
 function getFormPayload(imageUrl) {
+  const brewingEnabled = document.querySelector("#brewing-enabled").checked;
   return {
     name: document.querySelector("#product-name").value.trim(),
 
@@ -383,6 +421,16 @@ function getFormPayload(imageUrl) {
     active: document.querySelector("#product-active").checked,
 
     imageUrl,
+    brewing: {
+      enabled: brewingEnabled,
+      brewingMethod: document.querySelector("#brewing-method").value,
+      recommendedTeaGrams: document.querySelector("#brewing-grams").value,
+      recommendedBrewingMinutes: document.querySelector("#brewing-minutes").value,
+      recommendedWaterTemperature: document.querySelector("#brewing-temperature").value,
+      recommendedServings: document.querySelector("#brewing-servings").value,
+      brewingDescription: document.querySelector("#brewing-description").value,
+      displayOrder: document.querySelector("#brewing-order").value,
+    },
   };
 }
 
@@ -420,6 +468,7 @@ function fillForm(product) {
     product.featured === true;
 
   document.querySelector("#product-active").checked = product.active !== false;
+  loadBrewingFields(product.id);
 
   imageInput.value = "";
 
@@ -445,6 +494,7 @@ function resetForm() {
   editingProductImageUrl = "";
 
   form.reset();
+  document.querySelector("#brewing-fields").hidden = true;
 
   document.querySelector("#product-active").checked = true;
 
@@ -732,6 +782,14 @@ form.addEventListener("submit", async (event) => {
     if (!response.ok) {
       throw new Error(result.message || "Failed to save product.");
     }
+
+    const brewingResponse = await adminFetch(`/api/admin/products/${result.product.id}/brewing-profile`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload.brewing),
+    });
+    const brewingResult = await readJson(brewingResponse);
+    if (!brewingResponse.ok) throw new Error(brewingResult.message || "Could not save brewing settings.");
 
     console.log(
       wasEditing ? "Updated product:" : "Created product:",

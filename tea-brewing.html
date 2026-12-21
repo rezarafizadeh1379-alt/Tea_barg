@@ -3,13 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./css/brewing.css" />
+    <link
+      rel="preload"
+      href="./vazirmatn/Vazirmatn-VariableFont_wght.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./css/siteHeader.css" />
     <link rel="stylesheet" href="./css/tea-brewing.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
 
     <title>روش دم‌آوری چای | TE BARG</title>
   </head>
 
   <body>
+    <div data-site-header></div>
     <main id="tea-brewing-page" class="tea-brewing-page">
       <!-- =====================================================
              01. HERO BANNER
@@ -218,301 +227,16 @@
             متفاوت است.
           </p>
 
-          <!-- Product Cards -->
-          <div class="tea-recommendations__grid">
-            <!-- =========================
-                     01. ASR TALAYI
-                ========================== -->
-            <article id="tea-card-asr-talayi" class="tea-product-card">
-              <div class="tea-product-card__media">
-                <img
-                  class="tea-product-card__image"
-                  src="assets/images/asr-talayi.webp"
-                  alt="چای عصر طلایی تی‌برگ در کنار برگ‌های خشک چای"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="tea-product-card__body">
-                <h3 class="tea-product-card__title">عصر طلایی</h3>
-
-                <p class="tea-product-card__description">
-                  چای سیاه اصیل و خوش‌عطر
-                </p>
-
-                <div
-                  class="tea-product-card__details"
-                  aria-label="مقدار و زمان دم‌آوری عصر طلایی"
-                >
-                  <!-- Number of People -->
-                  <div class="tea-product-card__detail">
-                    <svg
-                      class="tea-product-card__detail-icon"
-                      viewBox="0 0 32 32"
-                      aria-hidden="true"
-                    >
-                      <circle cx="16" cy="16" r="11.2" />
-                      <path d="M16 9.5v7l4.7 2.8" />
-                    </svg>
-
-                    <span class="tea-product-card__detail-label"> برای </span>
-
-                    <strong class="tea-product-card__detail-value">
-                      ۴ نفر
-                    </strong>
-                  </div>
-
-                  <!-- Tea Amount -->
-                  <div
-                    class="tea-product-card__detail tea-product-card__detail--amount"
-                  >
-                    <svg
-                      class="tea-product-card__detail-icon tea-product-card__spoon-icon"
-                      viewBox="0 0 38 32"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M25.2 5.2c3.1-2.1 7-1.7 8.4.5 1.4 2.2-.1 5.7-3.6 8.3-3.8 2.9-8.2 3.3-9.7 1.1-1.5-2.2.9-7.1 4.9-9.9Z"
-                      />
-                      <path d="m22.1 14.4-13 13.1" />
-                    </svg>
-
-                    <strong class="tea-product-card__detail-value"> ۱ </strong>
-
-                    <span class="tea-product-card__detail-label">
-                      قاشق چای‌خوری
-                    </span>
-                  </div>
-
-                  <!-- Brewing Time -->
-                  <div class="tea-product-card__detail">
-                    <svg
-                      class="tea-product-card__detail-icon"
-                      viewBox="0 0 32 32"
-                      aria-hidden="true"
-                    >
-                      <circle cx="16" cy="16" r="11.2" />
-                      <path d="M16 9.5v7l4.7 2.8" />
-                    </svg>
-
-                    <span class="tea-product-card__detail-label"> برای </span>
-
-                    <strong class="tea-product-card__detail-value">
-                      ۴ دقیقه
-                    </strong>
-                  </div>
-                </div>
-
-                <a
-                  class="tea-product-card__link"
-                  href="#product-asr-talayi"
-                  aria-label="مشاهده محصول عصر طلایی"
-                >
-                  <span>مشاهده محصول</span>
-
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 12H5m0 0 6-6m-6 6 6 6" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-
-            <!-- =========================
-                     02. SOBH BAHARI
-                ========================== -->
-            <article id="tea-card-sobh-bahari" class="tea-product-card">
-              <div class="tea-product-card__media">
-                <img
-                  class="tea-product-card__image"
-                  src="assets/images/sobh-bahari.webp"
-                  alt="چای صبح بهاری تی‌برگ در کنار گلبرگ‌های خشک"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="tea-product-card__body">
-                <h3 class="tea-product-card__title">صبح بهاری</h3>
-
-                <p class="tea-product-card__description">
-                  چای سیاه با طعم ملایم و دلنشین
-                </p>
-
-                <div
-                  class="tea-product-card__details"
-                  aria-label="مقدار و زمان دم‌آوری صبح بهاری"
-                >
-                  <!-- Number of People -->
-                  <div class="tea-product-card__detail">
-                    <svg
-                      class="tea-product-card__detail-icon"
-                      viewBox="0 0 32 32"
-                      aria-hidden="true"
-                    >
-                      <circle cx="16" cy="16" r="11.2" />
-                      <path d="M16 9.5v7l4.7 2.8" />
-                    </svg>
-
-                    <span class="tea-product-card__detail-label"> برای </span>
-
-                    <strong class="tea-product-card__detail-value">
-                      ۴ نفر
-                    </strong>
-                  </div>
-
-                  <!-- Tea Amount -->
-                  <div
-                    class="tea-product-card__detail tea-product-card__detail--amount"
-                  >
-                    <svg
-                      class="tea-product-card__detail-icon tea-product-card__spoon-icon"
-                      viewBox="0 0 38 32"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M25.2 5.2c3.1-2.1 7-1.7 8.4.5 1.4 2.2-.1 5.7-3.6 8.3-3.8 2.9-8.2 3.3-9.7 1.1-1.5-2.2.9-7.1 4.9-9.9Z"
-                      />
-                      <path d="m22.1 14.4-13 13.1" />
-                    </svg>
-
-                    <strong class="tea-product-card__detail-value">
-                      ۱.۵
-                    </strong>
-
-                    <span class="tea-product-card__detail-label">
-                      قاشق چای‌خوری
-                    </span>
-                  </div>
-
-                  <!-- Brewing Time -->
-                  <div class="tea-product-card__detail">
-                    <svg
-                      class="tea-product-card__detail-icon"
-                      viewBox="0 0 32 32"
-                      aria-hidden="true"
-                    >
-                      <circle cx="16" cy="16" r="11.2" />
-                      <path d="M16 9.5v7l4.7 2.8" />
-                    </svg>
-
-                    <span class="tea-product-card__detail-label"> برای </span>
-
-                    <strong class="tea-product-card__detail-value">
-                      ۶ دقیقه
-                    </strong>
-                  </div>
-                </div>
-
-                <a
-                  class="tea-product-card__link"
-                  href="#product-sobh-bahari"
-                  aria-label="مشاهده محصول صبح بهاری"
-                >
-                  <span>مشاهده محصول</span>
-
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 12H5m0 0 6-6m-6 6 6 6" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-
-            <!-- =========================
-                     03. GHARARE BARAN
-                ========================== -->
-            <article id="tea-card-gharare-baran" class="tea-product-card">
-              <div class="tea-product-card__media">
-                <img
-                  class="tea-product-card__image"
-                  src="assets/images/gharare-baran.webp"
-                  alt="چای قرار باران تی‌برگ در کنار گلبرگ‌های خشک"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="tea-product-card__body">
-                <h3 class="tea-product-card__title">قرار باران</h3>
-
-                <p class="tea-product-card__description">
-                  چای سیاه معطر با رایحه‌ی گل‌ها
-                </p>
-
-                <div
-                  class="tea-product-card__details"
-                  aria-label="مقدار و زمان دم‌آوری قرار باران"
-                >
-                  <!-- Number of People -->
-                  <div class="tea-product-card__detail">
-                    <svg
-                      class="tea-product-card__detail-icon"
-                      viewBox="0 0 32 32"
-                      aria-hidden="true"
-                    >
-                      <circle cx="16" cy="16" r="11.2" />
-                      <path d="M16 9.5v7l4.7 2.8" />
-                    </svg>
-
-                    <span class="tea-product-card__detail-label"> برای </span>
-
-                    <strong class="tea-product-card__detail-value">
-                      ۴ نفر
-                    </strong>
-                  </div>
-
-                  <!-- Tea Amount -->
-                  <div
-                    class="tea-product-card__detail tea-product-card__detail--amount"
-                  >
-                    <svg
-                      class="tea-product-card__detail-icon tea-product-card__spoon-icon"
-                      viewBox="0 0 38 32"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M25.2 5.2c3.1-2.1 7-1.7 8.4.5 1.4 2.2-.1 5.7-3.6 8.3-3.8 2.9-8.2 3.3-9.7 1.1-1.5-2.2.9-7.1 4.9-9.9Z"
-                      />
-                      <path d="m22.1 14.4-13 13.1" />
-                    </svg>
-
-                    <strong class="tea-product-card__detail-value"> ۲ </strong>
-
-                    <span class="tea-product-card__detail-label">
-                      قاشق چای‌خوری
-                    </span>
-                  </div>
-
-                  <!-- Brewing Time -->
-                  <div class="tea-product-card__detail">
-                    <svg
-                      class="tea-product-card__detail-icon"
-                      viewBox="0 0 32 32"
-                      aria-hidden="true"
-                    >
-                      <circle cx="16" cy="16" r="11.2" />
-                      <path d="M16 9.5v7l4.7 2.8" />
-                    </svg>
-
-                    <span class="tea-product-card__detail-label"> برای </span>
-
-                    <strong class="tea-product-card__detail-value">
-                      ۴ دقیقه
-                    </strong>
-                  </div>
-                </div>
-
-                <a
-                  class="tea-product-card__link"
-                  href="#product-gharare-baran"
-                  aria-label="مشاهده محصول قرار باران"
-                >
-                  <span>مشاهده محصول</span>
-
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 12H5m0 0 6-6m-6 6 6 6" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-          </div>
+          <div
+            class="tea-recommendations__grid"
+            id="tea-recommendations-grid"
+            aria-live="polite"
+          ></div>
+          <p
+            id="tea-recommendations-status"
+            role="status"
+            aria-live="polite"
+          ></p>
         </section>
       </div>
 
@@ -671,5 +395,10 @@
         </div>
       </section>
     </main>
+    <div data-site-footer></div>
+    <script src="./js/api-config.js"></script>
+    <script src="./js/siteHeader.js"></script>
+    <script src="./js/footer.js"></script>
+    <script type="module" src="./js/teaBrewingRecommendations.js"></script>
   </body>
 </html>

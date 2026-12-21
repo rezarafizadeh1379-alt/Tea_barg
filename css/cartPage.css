@@ -39,7 +39,7 @@ a {
   width: min(1180px, calc(100% - 40px));
   min-height: 100vh;
   margin: 0 auto;
-  padding: 40px 0 72px;
+  padding: 112px 0 72px;
 }
 .cart-page-header {
   display: grid;

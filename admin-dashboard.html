@@ -382,6 +382,21 @@
             </label>
           </div>
 
+          <fieldset class="brewing-admin-fields">
+            <legend>تنظیمات راهنمای دم‌آوری</legend>
+            <label><input id="brewing-enabled" type="checkbox" /> نمایش در راهنمای دم‌آوری</label>
+            <div id="brewing-fields" hidden>
+              <label>روش دم‌آوری (مثلاً قوری) <input id="brewing-method" type="text" placeholder="قوری" /></label>
+              <label>مقدار چای پیشنهادی (گرم) <input id="brewing-grams" type="number" min="0.01" step="0.01" /></label>
+              <label>زمان دم‌آوری (دقیقه) <input id="brewing-minutes" type="number" min="0.01" step="0.01" /></label>
+              <label>دمای آب (درجه سانتی‌گراد) <input id="brewing-temperature" type="number" min="1" max="100" step="1" /></label>
+              <label>تعداد فنجان <input id="brewing-servings" type="number" min="1" step="1" /></label>
+              <label>توضیحات دم‌آوری <textarea id="brewing-description" rows="3"></textarea></label>
+              <label>ترتیب نمایش <select id="brewing-order"><option value="">بدون نمایش</option><option value="1">۱</option><option value="2">۲</option><option value="3">۳</option></select></label>
+              <p id="brewing-selection-message" role="status" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
           <button type="submit">Add Product</button>
 
           <button id="cancel-edit-button" type="button" hidden>

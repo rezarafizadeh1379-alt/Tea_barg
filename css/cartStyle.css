@@ -10,8 +10,11 @@
   bottom: max(16px, env(safe-area-inset-bottom));
   left: auto;
 
-  width: clamp(310px, 28vw, 380px);
-  height: clamp(270px, 48dvh, 460px);
+  width: min(380px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  height: min(460px, 52dvh);
+  min-height: min(270px, calc(100dvh - 32px));
+  max-height: calc(100dvh - 32px);
 
   display: flex;
   flex-direction: column;
@@ -353,9 +356,9 @@
 
 @media (max-width: 900px) {
   #cart {
-    width: min(350px, calc(100vw - 32px));
-
-    height: min(420px, 55dvh);
+    width: min(360px, calc(100vw - 32px));
+    height: min(440px, 55dvh);
+    max-height: calc(100dvh - 32px);
 
     right: 16px;
     bottom: 16px;

@@ -1,5 +1,5 @@
 import { productPriceMarkup } from "./priceDisplay.js";
-const API_BASE_URL = "";
+const API_BASE_URL = window.STORE_API_BASE_URL || "";
 
 const cartItems = document.querySelector("#cart-items");
 
@@ -59,6 +59,7 @@ function getLocalCart() {
 
 function saveLocalCart(cart) {
   localStorage.setItem("cart", JSON.stringify(cart));
+  window.dispatchEvent(new CustomEvent("cart:updated", { detail: { cart } }));
 }
 
 /* =========================================================
@@ -93,25 +94,32 @@ async function getCartProducts() {
     return [];
   }
 
-  const backendProducts = await fetchBackendProducts();
+  const incompleteItems = localCart.filter(
+    (item) => !item.name || !Number.isFinite(Number(item.price)),
+  );
 
-  return localCart
-    .map((cartItem) => {
+  if (!incompleteItems.length) {
+    return localCart;
+  }
+
+  try {
+    const backendProducts = await fetchBackendProducts();
+
+    return localCart.map((cartItem) => {
       const backendProduct = backendProducts.find(
         (product) => String(product.id) === String(cartItem.id),
       );
 
-      if (!backendProduct) {
-        return null;
-      }
-
       return {
         ...backendProduct,
-
+        ...cartItem,
         quantity: Number(cartItem.quantity) || 1,
       };
-    })
-    .filter(Boolean);
+    });
+  } catch (error) {
+    console.warn("Cart product details could not be refreshed; using saved cart data.", error);
+    return localCart;
+  }
 }
 
 /* =========================================================

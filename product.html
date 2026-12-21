@@ -4,51 +4,57 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f4f0e7" />
+    <link
+      rel="preload"
+      href="./vazirmatn/Vazirmatn-VariableFont_wght.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
     <link rel="stylesheet" href="./css/indexStyle.css" />
     <link rel="stylesheet" href="./css/siteHeader.css" />
     <link rel="stylesheet" href="./css/productPage.css" />
     <link rel="stylesheet" href="./css/cartStyle.css" />
     <link rel="stylesheet" href="./css/footer.css" />
+    <link rel="stylesheet" href="./css/priceDisplay.css?v=20261201-01" />
     <title>جزئیات محصول | تی برگ</title>
-      <link rel="stylesheet" href="./css/priceDisplay.css?v=20261201-01" />
-</head>
+  </head>
   <body class="product-page" id="top">
     <div data-site-header></div>
-    <main class="product-detail" id="product-detail" aria-live="polite">
-      <p class="product-state">در حال بارگذاری محصول…</p>
+
+    <main
+      class="product-page-content"
+      id="product-page-content"
+      aria-busy="true"
+    >
+      <nav
+        class="product-breadcrumb"
+        id="product-breadcrumb"
+        aria-label="مسیر صفحه"
+      ></nav>
+      <section class="product-detail" id="product-detail" aria-live="polite">
+        <p class="product-state">در حال بارگذاری محصول…</p>
+      </section>
+      <section
+        class="brewing-overview"
+        id="brewing-overview"
+        aria-labelledby="brewing-overview-title"
+        hidden
+      ></section>
+      <section
+        class="brewing-guide-banner"
+        id="brewing-guide-banner"
+        aria-labelledby="brewing-guide-title"
+        hidden
+      ></section>
     </main>
 
-    <aside id="cart" class="cart" aria-label="سبد خرید">
-      <div class="cart-header">
-        <h2>سبد خرید</h2>
-        <button type="button" id="close-cart" aria-label="بستن سبد خرید">
-          ×
-        </button>
-      </div>
-      <div id="cart-items" class="cart-items"></div>
-      <div class="cart-footer">
-        <div>تعداد: <span id="total-items">0</span></div>
-        <div>مجموع: <span id="total-price">0</span> تومان</div>
-      </div>
-    </aside>
-    <button
-      id="cart-reopen"
-      class="cart-reopen"
-      type="button"
-      aria-label="باز کردن سبد خرید"
-      aria-controls="cart"
-      aria-expanded="false"
-      hidden
-    >
-      <span aria-hidden="true">🛒</span>
-      <span class="cart-reopen-count cart-count">۰</span>
-    </button>
-    <div data-site-footer></div>
+    <div data-cart-panel></div>
 
+    <div data-site-footer></div>
     <script src="./js/api-config.js"></script>
-    <script type="module" src="./js/product.js?v=20261201-02"></script>
+    <script type="module" src="./js/product.js?v=20261221-01"></script>
     <script src="./js/footer.js" defer></script>
     <script src="./js/siteHeader.js?v=20261201-06" defer></script>
-</body>
+  </body>
 </html>
-

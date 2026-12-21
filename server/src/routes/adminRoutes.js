@@ -7,6 +7,7 @@ import { getAdminStats } from "../controllers/adminStatsController.js";
 import { uploadHeroBanner } from "../controllers/bannerController.js";
 import { deleteAdminDiscounts, deleteAdminDiscountCampaignHistoryEntry, getAdminDiscounts, getAdminDiscountCampaignHistory, putAdminDiscounts } from "../controllers/adminDiscountController.js";
 import { deleteAdminDiscountCode, getAdminDiscountCodes, postAdminDiscountCode } from "../controllers/discountCodeController.js";
+import { getAdminBrewing, putAdminBrewing } from "../controllers/brewingController.js";
 
 import {
   createAdminProduct,
@@ -60,6 +61,8 @@ router.delete("/categories/:id", requireAdmin, deleteAdminCategory);
 ========================= */
 
 router.get("/products", requireAdmin, listAdminProducts);
+router.get("/products/:id/brewing-profile", requireAdmin, getAdminBrewing);
+router.put("/products/:id/brewing-profile", requireAdmin, putAdminBrewing);
 router.post(
   "/products/image",
   requireAdmin,

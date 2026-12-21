@@ -93,7 +93,7 @@
   gap: 2px;
   border: 1px solid rgba(33,75,52,.1);
   border-radius: 14px;
-  background: #fffdf8;
+  background: #fff;
   box-shadow: 0 12px 32px rgba(25,45,31,.08);
 }
 .nav-dropdown-menu[hidden], .account-dropdown[hidden], .site-search[hidden], .mobile-nav[hidden], .mobile-nav-backdrop[hidden], .mobile-brew-links[hidden] { display: none; }
@@ -148,7 +148,7 @@
   gap: 2px;
   border: 1px solid rgba(33,75,52,.1);
   border-radius: 14px;
-  background: #fffdf8;
+  background: #fff;
   box-shadow: 0 16px 40px rgba(25,45,31,.1);
 }
 .account-dropdown a { display: block; padding: 10px 12px; border-radius: 9px; color: var(--header-text); font-size: 14px; text-decoration: none; white-space: nowrap; }
@@ -162,12 +162,18 @@
   margin: 10px 0 0;
   padding: 14px;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   border: 1px solid rgba(33,75,52,.10);
   border-radius: 16px;
   background: #fffdf8;
   box-shadow: 0 16px 45px rgba(25,45,31,.10);
 }
+.site-search-results { flex: 0 0 100%; max-height: min(52vh, 360px); overflow-y: auto; padding-top: 4px; color: var(--header-text); background: #fff; font-size: 14px; }
+.site-search-result { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 10px; border-top: 1px solid var(--header-border); border-radius: 10px; color: var(--header-text); text-decoration: none; transition: background .18s ease; }
+.site-search-result:hover, .site-search-result:focus-visible { background: #f2f4ed; outline: 0; }
+.site-search-result img { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 8px; object-fit: cover; background: #f1ede4; }
+.site-search-results:not([hidden]):not(:has(.site-search-result)) { padding: 14px 10px; }
 .site-search input { flex: 1; min-width: 0; height: 50px; padding-inline: 16px; border: 1px solid rgba(33,75,52,.10); border-radius: 12px; color: var(--header-text); background: #f7f4ec; font: 15px "Vazirmatn", Arial, sans-serif; }
 .site-search input:focus { outline: 0; border-color: #49694f; }
 .site-search button { width: 44px; border: 0; color: var(--header-green); background: transparent; font-size: 23px; cursor: pointer; }

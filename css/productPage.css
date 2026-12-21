@@ -1,171 +1,317 @@
-﻿/* Product detail page */
+/* Product detail layout. Header and footer styles remain shared site components. */
 .product-page {
   min-height: 100vh;
-  background: var(--background, #f5f0e6);
-  font-family: Vazirmatn, Arial, sans-serif;
+  background: #fbf7f0;
+  font-family: "Vazirmatn", Arial, sans-serif;
 }
-.product-page .site-header {
-  background: rgba(245, 240, 230, 0.96);
+.product-page-content {
+  width: min(1190px, calc(100% - 64px));
+  margin: 24px auto 72px;
 }
-.product-page .product-detail {
-  width: min(1100px, calc(100% - 40px));
-  min-height: 520px;
-  margin: 40px auto 48px;
-  padding: 32px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+.product-breadcrumb {
+  min-height: 34px;
+  margin-bottom: 20px;
+  display: flex;
   align-items: center;
-  gap: 48px;
-  background: #fff;
-  border-radius: 26px;
-  box-shadow: 0 18px 55px rgba(52, 69, 42, 0.07);
+  flex-wrap: wrap;
+  gap: 9px;
+  color: #242a24;
+  font-size: 0.9rem;
+}
+.product-breadcrumb a { transition: color 180ms ease; }
+.product-breadcrumb a:hover { color: #315c45; }
+.product-breadcrumb .breadcrumb-separator { color: #899184; }
+.product-breadcrumb [aria-current="page"] { color: #405d33; }
+
+.product-page .product-detail {
+  min-height: 555px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(30px, 3vw, 42px);
 }
 .product-gallery {
   min-width: 0;
+  height: clamp(410px, 47vw, 565px);
+  overflow: hidden;
+  border-radius: 30px;
+  background: #eee8db;
 }
 .product-image {
   display: block;
   width: 100%;
-  height: min(58vw, 520px);
-  min-height: 340px;
+  height: 100%;
   object-fit: cover;
-  border-radius: 18px;
-  background: #f0eee7;
 }
+.product-image.is-missing { object-fit: contain; padding: 18%; }
+.product-gallery.is-empty { display: grid; place-items: center; }
+.product-gallery.is-empty::after { color: #777b70; content: "تصویر محصول موجود نیست"; font-size: .95rem; }
 .product-info {
-  padding: 12px 4px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px 0;
 }
 .product-category {
-  color: #778477;
-  font-size: 0.9rem;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  color: #385622;
+  background: #eef0df;
+  font-size: .95rem;
+  font-weight: 700;
 }
+.product-category::after { content: "🍃"; font-size: 1.05rem; }
 .product-info h1 {
-  margin: 10px 0 14px;
-  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin: 10px 0 12px;
+  color: #171916;
+  font-size: clamp(2.15rem, 3.7vw, 3.05rem);
   line-height: 1.4;
 }
 .product-price {
-  margin: 0 0 22px;
-  color: #315e3b;
-  font-size: 1.35rem;
-  font-weight: 700;
+  margin: 0 0 14px;
+  color: #365b20;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 800;
 }
 .product-description {
-  color: #46534a;
-  font-size: 1rem;
-  line-height: 2.1;
+  color: #292b28;
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  line-height: 2;
   white-space: pre-line;
 }
-.product-description p {
-  margin: 0.6em 0;
-}
-.product-meta {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  color: #69766b;
-  font-size: 0.9rem;
-}
-.add-to-cart {
-  width: 100%;
-  margin-top: 24px;
-  padding: 15px 20px;
-  border: 0;
-  border-radius: 13px;
-  background: #294d32;
-  color: #fff;
-  font: inherit;
+.product-description p { margin: 0 0 .45em; }
+.product-weight {
+  width: fit-content;
+  margin-top: 21px;
+  padding: 10px 17px;
+  border: 1px solid rgba(115, 99, 67, .1);
+  border-radius: 999px;
+  color: #292a26;
+  background: #f3eddf;
+  font-size: 1rem;
   font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    transform 0.2s;
 }
-.add-to-cart:hover {
-  background: #1e3e28;
-  transform: translateY(-1px);
+.product-actions {
+  margin-top: auto;
+  padding-top: 36px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
 }
-.add-to-cart:disabled {
-  opacity: 0.65;
-  cursor: default;
-}
-.product-state {
-  grid-column: 1/-1;
-  text-align: center;
-  color: #66736a;
-}
-.product-state.is-error {
-  color: #9a3b32;
-}
-.product-page .cart-btn {
-  position: relative;
-  width: 40px;
-  height: 40px;
+.product-quantity {
+  min-width: 116px;
+  height: 58px;
+  padding: 0 11px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border, rgba(49, 92, 69, 0.12));
-  border-radius: 11px;
-  background: #fff;
-  color: #203f30;
+  justify-content: space-between;
+  gap: 13px;
+  border: 1px solid #d5cdbd;
+  border-radius: 999px;
+  background: #fbf8f2;
+  font-size: 1.15rem;
+  font-weight: 800;
 }
-.product-page .header-actions .cart-count {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  min-width: 18px;
-  height: 18px;
+.product-quantity button {
+  width: 27px;
+  height: 34px;
+  border: 0;
+  color: #171916;
+  background: transparent;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.product-quantity button:focus-visible,
+.favorite-button:focus-visible,
+.add-to-cart:focus-visible,
+.brewing-guide-button:focus-visible { outline: 3px solid #83a45b; outline-offset: 3px; }
+.add-to-cart {
+  min-height: 58px;
+  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: #386800;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+.add-to-cart:hover { background: #2a5100; transform: translateY(-1px); }
+.add-to-cart:disabled { opacity: .7; cursor: default; }
+.add-to-cart .cart-icon { display: block; flex: 0 0 22px; width: 22px; height: 22px; object-fit: contain; filter: brightness(0) invert(1); }
+.favorite-button {
+  width: 58px;
+  height: 58px;
   display: grid;
   place-items: center;
-  padding: 0 4px;
-  border: 2px solid #f5f0e6;
+  border: 1px solid #d5cdbd;
   border-radius: 50%;
-  background: #c49a5a;
-  color: #fff;
-  font-size: 10px;
+  color: #171916;
+  background: #fbf8f2;
+}
+.favorite-button svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.favorite-button[aria-pressed="true"] { color: #a63d38; border-color: #d9aaa5; background: #fff5f2; }
+.favorite-button[aria-pressed="true"] svg { fill: currentColor; }
+
+.brewing-overview {
+  position: relative;
+  margin-top: 38px;
+  padding: 18px 30px 26px;
+  overflow: hidden;
+  border: 1px solid rgba(74, 91, 47, .08);
+  border-radius: 30px;
+  background: linear-gradient(110deg, #f1f0e2, #f5f3e8 70%, #f3f0e4);
+}
+.brewing-overview::before {
+  position: absolute;
+  inset-inline-start: -24px;
+  bottom: -28px;
+  width: 135px;
+  height: 100px;
+  background: url("../Asset/image/hero_leaf_01.webp") center / contain no-repeat;
+  content: "";
+  opacity: .88;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+.brewing-overview[hidden], .brewing-guide-banner[hidden] { display: none; }
+.brewing-overview-title {
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #171916;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 800;
+}
+.brewing-overview-title::after { content: "🍃"; color: #385622; font-size: 1.3rem; }
+.brewing-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.brewing-metric {
+  min-height: 122px;
+  padding: 5px 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.brewing-metric + .brewing-metric { border-inline-start: 1px solid rgba(112, 119, 87, .22); }
+.brewing-metric-icon { width: 42px; height: 42px; margin-bottom: 5px; color: #3b5f1c; }
+.brewing-metric-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.brewing-metric-label { color: #22241f; font-size: 1.05rem; font-weight: 600; }
+.brewing-metric-value { margin-top: 2px; color: #171916; font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 800; }
+.brewing-guide-banner {
+  min-height: 245px;
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  overflow: hidden;
+  border: 1px solid rgba(126, 100, 58, .12);
+  border-radius: 30px;
+  background: #f4ede0;
+}
+.brewing-guide-art { min-height: 245px; position: relative; }
+.brewing-guide-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% center; }
+.brewing-guide-art::after { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 53%, #f4ede0 100%); content: ""; }
+.brewing-guide-copy {
+  position: relative;
+  z-index: 1;
+  padding: 24px clamp(24px, 4vw, 48px) 24px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.brewing-guide-copy h2 {
+  margin: 0 0 8px;
+  color: #171916;
+  font-size: clamp(1.5rem, 2.7vw, 2rem);
+  line-height: 1.5;
+}
+.brewing-guide-copy h2::after { margin-inline-start: 9px; content: "🍃"; font-size: .85em; }
+.brewing-guide-copy p { max-width: 470px; color: #252722; font-size: 1rem; line-height: 1.9; }
+.brewing-guide-button {
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 8px 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid #45642a;
+  border-radius: 999px;
+  color: #22251e;
+  background: transparent;
+  font: inherit;
   font-weight: 700;
+  transition: color 180ms ease, background 180ms ease;
 }
-.product-page .cart-reopen-count {
-  border: 2px solid #f5f0e6;
+.brewing-guide-button:hover { color: #fff; background: #3c5f22; }
+.brewing-guide-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.product-state {
+  grid-column: 1 / -1;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  color: #66736a;
+  text-align: center;
 }
-@media (max-width: 820px) {
-  .product-page .product-detail {
-    width: calc(100% - 32px);
-    gap: 28px;
-    padding: 26px;
-  }
+.product-state.is-error { color: #9a3b32; }
+@media (max-width: 900px) {
+  .product-page-content { width: min(760px, calc(100% - 40px)); }
+  .product-page .product-detail { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 26px; }
+  .product-gallery { height: clamp(350px, 53vw, 470px); }
+  .product-actions { grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+  .product-quantity { grid-column: 1 / 2; grid-row: 1; }
+  .add-to-cart { grid-column: 2 / 3; grid-row: 1; }
+  .favorite-button { display: none; }
 }
-@media (max-width: 760px) {
-  .product-page .product-detail {
-    width: calc(100% - 24px);
-    margin: 20px auto 36px;
-    padding: 18px;
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .product-image {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    max-height: 480px;
-    aspect-ratio: 1/1;
-  }
-  .product-info {
-    padding: 0;
-  }
-  .product-info h1 {
-    margin-top: 4px;
-  }
+@media (max-width: 680px) {
+  .product-page-content { width: calc(100% - 28px); margin-top: 14px; margin-bottom: 46px; }
+  .product-breadcrumb { margin-bottom: 12px; font-size: .8rem; }
+  .product-page .product-detail { grid-template-columns: 1fr; gap: 18px; }
+  .product-gallery { height: auto; aspect-ratio: 1 / .88; border-radius: 23px; }
+  .product-info { padding: 0 3px 4px; }
+  .product-info h1 { margin-top: 7px; font-size: 2rem; }
+  .product-price { margin-bottom: 8px; }
+  .product-weight { margin-top: 12px; }
+  .product-actions { padding-top: 22px; grid-template-columns: auto minmax(0, 1fr); }
+  .product-quantity { min-width: 100px; height: 52px; }
+  .add-to-cart { min-height: 52px; font-size: .9rem; }
+  .brewing-overview { margin-top: 26px; padding: 17px 12px 20px; border-radius: 24px; }
+  .brewing-overview-title { margin: 0 8px 13px; }
+  .brewing-metric { min-height: 105px; padding-inline: 5px; }
+  .brewing-metric-icon { width: 34px; height: 34px; }
+  .brewing-metric-label { font-size: .86rem; }
+  .brewing-metric-value { font-size: 1rem; }
+  .brewing-guide-banner { min-height: 0; margin-top: 26px; grid-template-columns: 1fr; border-radius: 24px; }
+  .brewing-guide-copy { padding: 20px; }
+  .brewing-guide-copy h2 { font-size: 1.45rem; }
+  .brewing-guide-copy p { font-size: .92rem; }
+  .brewing-guide-art { min-height: 190px; grid-row: 2; }
+  .brewing-guide-art::after { background: linear-gradient(0deg, #f4ede0 0%, transparent 36%); }
 }
-@media (max-width: 420px) {
-  .product-page .product-detail {
-    width: calc(100% - 16px);
-    padding: 14px;
-  }
-  .product-info h1 {
-    font-size: 1.6rem;
-  }
-  .product-description {
-    font-size: 0.94rem;
-  }
+@media (max-width: 390px) {
+  .product-page-content { width: calc(100% - 20px); }
+  .product-quantity { min-width: 88px; padding-inline: 6px; gap: 5px; }
+  .add-to-cart { padding-inline: 9px; gap: 6px; }
+  .add-to-cart .cart-icon { flex-basis: 19px; width: 19px; height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-page * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }

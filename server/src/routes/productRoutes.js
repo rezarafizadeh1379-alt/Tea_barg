@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { listBrewing } from "../controllers/brewingController.js";
 
 import {
   getSingleProduct,
@@ -10,6 +11,7 @@ import {
 const router = Router();
 
 router.get("/stats", getStats);
+router.get("/brewing-guide", listBrewing);
 router.get("/categories", listCategories);
 router.get("/", listProducts);
 router.get("/:slug", getSingleProduct);

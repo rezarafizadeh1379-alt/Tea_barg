@@ -6,20 +6,43 @@
     return;
   }
   const scriptUrl = document.currentScript?.src || new URL("./js/siteHeader.js", location.href).href;
+  function goToCartPage(event) {
+    event.preventDefault();
+    window.location.assign(new URL("./cart.html", window.location.href).href);
+  }
+
   fetch(new URL("../header.html", scriptUrl))
     .then((response) => { if (!response.ok) throw new Error(`Header request failed: ${response.status}`); return response.text(); })
     .then(async (html) => {
       mount.innerHTML = html;
+      const badge = mount.querySelector(".cart-count");
+      const readStoredCart = () => {
+        for (const key of ["cart", "shopping-cart"]) {
+          const value = localStorage.getItem(key);
+          if (value === null) continue;
+          try {
+            const items = JSON.parse(value);
+            if (Array.isArray(items)) return items;
+          } catch { /* Ignore invalid legacy cart data and try the next key. */ }
+        }
+        return [];
+      };
+      const refreshCartBadge = (items) => {
+        const cartItems = Array.isArray(items) ? items : [];
+        const quantity = cartItems.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+        if (badge) badge.textContent = quantity.toLocaleString("fa-IR");
+      };
+      refreshCartBadge(readStoredCart());
+      window.addEventListener("cart:updated", (event) => refreshCartBadge(event.detail?.cart));
+      window.addEventListener("storage", (event) => {
+        if (!event.key || event.key === "cart" || event.key === "shopping-cart") refreshCartBadge(readStoredCart());
+      });
       const supabaseClientUrl = new URL("./admin/adminSupabase.js", scriptUrl);
       console.log("ACCOUNT MENU SUPABASE CLIENT URL:", supabaseClientUrl.href);
       const { default: supabase } = await import(supabaseClientUrl.href);
-      const badge = mount.querySelector(".cart-count");
-      const refreshCartBadge = (items) => { const cartItems = Array.isArray(items) ? items : []; const quantity = cartItems.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0); if (badge) badge.textContent = quantity.toLocaleString("fa-IR"); };
-      const storedCart = JSON.parse(localStorage.getItem("cart") || localStorage.getItem("shopping-cart") || "[]");
-      refreshCartBadge(storedCart);
-      window.addEventListener("cart:updated", (event) => refreshCartBadge(event.detail?.cart));
-      window.addEventListener("storage", (event) => { if (!event.key || event.key === "cart" || event.key === "shopping-cart") { try { refreshCartBadge(JSON.parse(localStorage.getItem("cart") || localStorage.getItem("shopping-cart") || "[]")); } catch { refreshCartBadge([]); } } });
       document.dispatchEvent(new Event("site-header:loaded"));
+      const headerCartLink = mount.querySelector(".cart-btn");
+      headerCartLink?.addEventListener("click", goToCartPage);
       const dropdown = mount.querySelector(".nav-dropdown");
       const toggle = dropdown?.querySelector(".nav-dropdown-toggle");
       const menu = dropdown?.querySelector(".nav-dropdown-menu");
@@ -85,6 +108,7 @@
       const button = mount.querySelector(".search-btn");
       const closeSearchButton = mount.querySelector("#close-search");
       const searchInput = mount.querySelector("#site-search-input");
+      const searchResults = mount.querySelector("#site-search-results");
       const setSearchOpen = (open) => {
         form.hidden = !open;
         button?.setAttribute("aria-expanded", String(open));
@@ -96,6 +120,36 @@
         if (open) document.dispatchEvent(new Event("site-search:opened"));
       });
       closeSearchButton?.addEventListener("click", () => setSearchOpen(false));
+      let searchTimer;
+      searchInput?.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        const query = searchInput.value.trim();
+        if (query.length < 2) { searchResults.hidden = true; searchResults.replaceChildren(); return; }
+        searchResults.hidden = false;
+        searchResults.textContent = "در حال جست‌وجو…";
+        searchTimer = setTimeout(async () => {
+          try {
+            const apiBase = window.STORE_API_BASE_URL || "";
+            const response = await fetch(`${apiBase}/api/products?search=${encodeURIComponent(query)}&limit=6`);
+            const result = await response.json();
+            if (!response.ok) throw new Error("Search failed");
+            const products = result.products || [];
+            searchResults.replaceChildren();
+            if (!products.length) { searchResults.textContent = "محصولی پیدا نشد."; return; }
+            products.slice(0, 6).forEach((product) => {
+              const link = document.createElement("a");
+              link.className = "site-search-result";
+              link.href = `./product.html?slug=${encodeURIComponent(product.slug || "")}`;
+              if (product.imageUrl) { const image = document.createElement("img"); image.src = product.imageUrl; image.alt = ""; link.append(image); }
+              const name = document.createElement("span"); name.textContent = product.name || "محصول"; link.append(name);
+              searchResults.append(link);
+            });
+          } catch (error) {
+            searchResults.textContent = "جست‌وجو موقتاً در دسترس نیست.";
+            console.error("Header product search failed:", error);
+          }
+        }, 250);
+      });
       form?.addEventListener("submit", (event) => {
         event.preventDefault();
         const q = searchInput?.value.trim();
