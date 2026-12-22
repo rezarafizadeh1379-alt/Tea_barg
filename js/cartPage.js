@@ -1,4 +1,5 @@
 import { productPriceMarkup } from "./priceDisplay.js";
+import { hydrateAccountCart, writeLocalCart } from "./accountCloud.js";
 const API_BASE_URL = window.STORE_API_BASE_URL || "";
 
 const cartItems = document.querySelector("#cart-items");
@@ -10,6 +11,7 @@ const totalPrice = document.querySelector("#total-price");
 const cartPageCount = document.querySelector("#cart-page-count");
 
 const checkoutButton = document.querySelector("#checkout-button");
+let accountCartHydrated = false;
 
 /* =========================================================
    READ JSON
@@ -58,8 +60,7 @@ function getLocalCart() {
 ========================================================= */
 
 function saveLocalCart(cart) {
-  localStorage.setItem("cart", JSON.stringify(cart));
-  window.dispatchEvent(new CustomEvent("cart:updated", { detail: { cart } }));
+  writeLocalCart(cart);
 }
 
 /* =========================================================
@@ -127,14 +128,14 @@ async function getCartProducts() {
 ========================================================= */
 
 function renderCart(products) {
-  cartItems.innerHTML = "";
+  cartItems.replaceChildren();
+  if (checkoutButton) checkoutButton.disabled = products.length === 0;
 
   if (!products.length) {
-    cartItems.innerHTML = `
-      <p class="empty-cart">
-        سبد خرید شما خالی است.
-      </p>
-    `;
+    const empty = document.createElement("p");
+    empty.className = "empty-cart";
+    empty.textContent = "سبد خرید شما خالی است.";
+    cartItems.append(empty);
 
     totalItems.textContent = "0";
 
@@ -165,87 +166,58 @@ function renderCart(products) {
     priceTotal += itemTotal;
 
     const item = document.createElement("article");
-
     item.className = "cart-item";
-
-    item.dataset.id = product.id;
-
-    item.innerHTML = `
-
-      <div class="cart-item-image">
-
-        ${
-          image
-            ? `
-              <img
-                src="${image}"
-                alt="${name}"
-              >
-            `
-            : `
-              <div class="cart-image-placeholder">
-                بدون تصویر
-              </div>
-            `
-        }
-
-      </div>
-
-
-      <div class="cart-item-info">
-
-        <h3 class="cart-item-name">
-          ${name}
-        </h3>
-
-
-        <span class="cart-item-price">${productPriceMarkup(product)}</span>
-
-
-        <div class="cart-item-actions">
-
-          <button
-            type="button"
-            class="cart-quantity-button"
-            data-action="decrease"
-            data-id="${product.id}"
-          >
-            −
-          </button>
-
-
-          <span class="cart-quantity">
-            ${quantity}
-          </span>
-
-
-          <button
-            type="button"
-            class="cart-quantity-button"
-            data-action="increase"
-            data-id="${product.id}"
-          >
-            +
-          </button>
-
-        </div>
-
-      </div>
-
-
-      <div class="cart-item-total">
-
-        ${itemTotal.toLocaleString("fa-IR")}
-
-        <span>
-          تومان
-        </span>
-
-      </div>
-
-    `;
-
-    cartItems.appendChild(item);
+    item.dataset.id = String(product.id);
+    const imageWrap = document.createElement("div");
+    imageWrap.className = "cart-item-image";
+    const imageUrl = safeImageUrl(image);
+    if (imageUrl) {
+      const imageElement = document.createElement("img");
+      imageElement.src = imageUrl;
+      imageElement.alt = name;
+      imageElement.loading = "lazy";
+      imageWrap.append(imageElement);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "cart-image-placeholder";
+      placeholder.textContent = "بدون تصویر";
+      imageWrap.append(placeholder);
+    }
+    const info = document.createElement("div");
+    info.className = "cart-item-info";
+    const title = document.createElement("h3");
+    title.className = "cart-item-name";
+    title.textContent = name;
+    const priceLabel = document.createElement("span");
+    priceLabel.className = "cart-item-price";
+    priceLabel.innerHTML = productPriceMarkup(product);
+    const actions = document.createElement("div");
+    actions.className = "cart-item-actions";
+    for (const [action, label, symbol] of [["decrease", "کم کردن تعداد", "−"], ["increase", "زیاد کردن تعداد", "+"]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "cart-quantity-button";
+      button.dataset.action = action;
+      button.dataset.id = String(product.id);
+      button.setAttribute("aria-label", label);
+      button.textContent = symbol;
+      actions.append(button);
+      if (action === "decrease") {
+        const count = document.createElement("span");
+        count.className = "cart-quantity";
+        count.textContent = quantity.toLocaleString("fa-IR");
+        actions.append(count);
+      }
+    }
+    info.append(title, priceLabel, actions);
+    const total = document.createElement("div");
+    total.className = "cart-item-total";
+    total.append(document.createTextNode(itemTotal.toLocaleString("fa-IR")));
+    const unit = document.createElement("span");
+    unit.textContent = " تومان";
+    total.append(unit);
+    item.append(imageWrap, info, total);
+    cartItems.append(item);
   });
 
   totalItems.textContent = itemsCount;
@@ -253,6 +225,16 @@ function renderCart(products) {
   totalPrice.textContent = priceTotal.toLocaleString("fa-IR");
 
   cartPageCount.textContent = `${itemsCount} کالا`;
+}
+
+function safeImageUrl(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(String(value), location.origin);
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
 }
 
 /* =========================================================
@@ -304,24 +286,26 @@ cartItems.addEventListener("click", (event) => {
 ========================================================= */
 
 async function loadCart() {
-  cartItems.innerHTML = `
-    <p class="empty-cart">
-      در حال بارگذاری...
-    </p>
-  `;
+  const loading = document.createElement("p");
+  loading.className = "empty-cart";
+  loading.textContent = "در حال بارگذاری...";
+  cartItems.replaceChildren(loading);
 
   try {
+    if (!accountCartHydrated) {
+      await hydrateAccountCart();
+      accountCartHydrated = true;
+    }
     const products = await getCartProducts();
 
     renderCart(products);
   } catch (error) {
     console.error("Cart loading error:", error);
 
-    cartItems.innerHTML = `
-      <p class="empty-cart">
-        خطا در دریافت اطلاعات سبد خرید.
-      </p>
-    `;
+    const failure = document.createElement("p");
+    failure.className = "empty-cart";
+    failure.textContent = "خطا در دریافت اطلاعات سبد خرید.";
+    cartItems.replaceChildren(failure);
   }
 }
 
@@ -330,13 +314,7 @@ async function loadCart() {
 ========================================================= */
 
 checkoutButton?.addEventListener("click", () => {
-  const cart = getLocalCart();
-
-  if (!cart.length) {
-    return;
-  }
-
-  console.log("Checkout cart:", cart);
+  location.href = "./checkout.html";
 });
 
 /* =========================================================

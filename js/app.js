@@ -1,5 +1,6 @@
 import { productPriceMarkup } from "./priceDisplay.js";
 import { initCartPanel, renderCartContents } from "./cartPanel.js";
+import { writeLocalCart } from "./accountCloud.js";
 import Products from "../models/Products.js";
 
 import { fetchProducts, fetchCategoryData } from "../utils/httpReq.js";
@@ -164,8 +165,7 @@ function getCartData() {
 // ===============================
 
 function saveCartData(cartData) {
-  localStorage.setItem("cart", JSON.stringify(cartData));
-  window.dispatchEvent(new CustomEvent("cart:updated", { detail: { cart: cartData } }));
+  writeLocalCart(cartData);
 }
 
 // ===============================

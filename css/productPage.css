@@ -276,10 +276,10 @@
   .product-page-content { width: min(760px, calc(100% - 40px)); }
   .product-page .product-detail { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 26px; }
   .product-gallery { height: clamp(350px, 53vw, 470px); }
-  .product-actions { grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+  .product-actions { grid-template-columns: auto minmax(0, 1fr) 52px; gap: 10px; }
   .product-quantity { grid-column: 1 / 2; grid-row: 1; }
   .add-to-cart { grid-column: 2 / 3; grid-row: 1; }
-  .favorite-button { display: none; }
+  .favorite-button { grid-column: 3 / 4; grid-row: 1; width: 52px; height: 52px; }
 }
 @media (max-width: 680px) {
   .product-page-content { width: calc(100% - 28px); margin-top: 14px; margin-bottom: 46px; }
@@ -290,9 +290,10 @@
   .product-info h1 { margin-top: 7px; font-size: 2rem; }
   .product-price { margin-bottom: 8px; }
   .product-weight { margin-top: 12px; }
-  .product-actions { padding-top: 22px; grid-template-columns: auto minmax(0, 1fr); }
+  .product-actions { padding-top: 22px; grid-template-columns: auto minmax(0, 1fr) 48px; gap: 8px; }
   .product-quantity { min-width: 100px; height: 52px; }
   .add-to-cart { min-height: 52px; font-size: .9rem; }
+  .favorite-button { width: 48px; height: 48px; }
   .brewing-overview { margin-top: 26px; padding: 17px 12px 20px; border-radius: 24px; }
   .brewing-overview-title { margin: 0 8px 13px; }
   .brewing-metric { min-height: 105px; padding-inline: 5px; }

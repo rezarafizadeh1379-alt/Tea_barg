@@ -16,26 +16,32 @@
         <h1>&#x062D;&#x0633;&#x0627;&#x0628; &#x06A9;&#x0627;&#x0631;&#x0628;&#x0631;</h1>
         <p>&#x0645;&#x062F;&#x06CC;&#x0631;&#x06CC;&#x062A; &#x067E;&#x0631;&#x0648;&#x0641;&#x0627;&#x06CC;&#x0644; &#x0648; &#x067E;&#x06CC;&#x06AF;&#x06CC;&#x0631;&#x06CC; &#x0633;&#x0641;&#x0627;&#x0631;&#x0634&#x200C;&#x0647;&#x0627;&#x06CC; &#x0634;&#x0645;&#x0627;</p>
       </header>
-      <p id="account-message" role="status" aria-live="polite"></p>
+      <p id="account-message" role="status" aria-live="polite">در حال بررسی نشست حساب…</p>
 
-      <section id="auth-section">
+      <section id="auth-section" hidden>
         <h2>&#x0648;&#x0631;&#x0648;&#x062F;</h2>
         <form id="login-form">
-          <label for="login-email">&#x0627;&#x06CC;&#x0645;&#x06CC;&#x0644;</label>
-          <input id="login-email" name="email" type="email" autocomplete="email" required />
+          <label for="login-email">&#x0627;&#x06CC;&#x0645;&#x06CC;&#x0644; &#x06CC;&#x0627; &#x0634;&#x0645;&#x0627;&#x0631;&#x0647; &#x0645;&#x0648;&#x0628;&#x0627;&#x06CC;&#x0644;</label>
+          <input id="login-email" name="identity" type="text" autocomplete="username" required />
           <label for="login-password">&#x0631;&#x0645;&#x0632; &#x0648;&#x0631;&#x0648;&#x062F;</label>
           <input id="login-password" name="password" type="password" autocomplete="current-password" required />
           <button type="submit">&#x0648;&#x0631;&#x0648;&#x062F; &#x0628;&#x0647; &#x062D;&#x0633;&#x0627;&#x0628;</button>
+          <button type="button" id="reset-password-button" class="account-secondary-action">&#x0641;&#x0631;&#x0627;&#x0645;&#x0648;&#x0634;&#x06CC; &#x0631;&#x0645;&#x0632; &#x0639;&#x0628;&#x0648;&#x0631;</button>
         </form>
 
         <h2>&#x062B;&#x0628;&#x062A;&#x200C;&#x0646;&#x0627;&#x0645;</h2>
         <p>&#x0627;&#x06AF;&#x0631; &#x062D;&#x0633;&#x0627;&#x0628; &#x0646;&#x062F;&#x0627;&#x0631;&#x06CC;&#x062F;&#x060C; &#x0627;&#x0648;&#x0644; &#x062B;&#x0628;&#x062A;&#x200C;&#x0646;&#x0627;&#x0645; &#x06A9;&#x0646;&#x06CC;&#x062F;. &#x0631;&#x0645;&#x0632; &#x0628;&#x0627;&#x06CC;&#x062F; &#x062D;&#x062F;&#x0627;&#x0642;&#x0644; ۸ &#x06A9;&#x0627;&#x0631;&#x0627;&#x06A9;&#x062A;&#x0631; &#x0628;&#x0627;&#x0634;&#x062F;.</p>
         <form id="register-form">
-          <label for="register-email">&#x0627;&#x06CC;&#x0645;&#x06CC;&#x0644;</label>
-          <input id="register-email" name="email" type="email" autocomplete="email" required />
+          <label for="register-email">&#x0627;&#x06CC;&#x0645;&#x06CC;&#x0644; &#x06CC;&#x0627; &#x0634;&#x0645;&#x0627;&#x0631;&#x0647; &#x0645;&#x0648;&#x0628;&#x0627;&#x06CC;&#x0644; &#x0628;&#x0627; &#x06A9;&#x062F; &#x06A9;&#x0634;&#x0648;&#x0631;</label>
+          <input id="register-email" name="identity" type="text" autocomplete="username" required />
           <label for="register-password">&#x0631;&#x0645;&#x0632; &#x0648;&#x0631;&#x0648;&#x062F;</label>
           <input id="register-password" name="password" type="password" minlength="8" autocomplete="new-password" required />
           <button type="submit">&#x0627;&#x06CC;&#x062C;&#x0627;&#x062F; &#x062D;&#x0633;&#x0627;&#x0628;</button>
+        </form>
+        <form id="verification-form" hidden>
+          <label for="verification-code">&#x06A9;&#x062F; &#x062A;&#x0623;&#x06CC;&#x06CC;&#x062F; &#x067E;&#x06CC;&#x0627;&#x0645;&#x06A9;</label>
+          <input id="verification-code" name="token" inputmode="numeric" autocomplete="one-time-code" required />
+          <button type="submit">&#x062A;&#x0623;&#x06CC;&#x06CC;&#x062F; &#x0634;&#x0645;&#x0627;&#x0631;&#x0647;</button>
         </form>
       </section>
 
@@ -52,20 +58,52 @@
           <div class="account-panels">
           <section id="panel-profile" class="account-panel" role="tabpanel" aria-labelledby="tab-profile">
         <p class="account-email-line">&#x0627;&#x06CC;&#x0645;&#x06CC;&#x0644;: <strong id="account-email"></strong></p>
+        <p id="account-verification-status" role="status"></p>
+        <p id="account-created-at"></p>
+        <form id="email-change-form" class="account-identity-form">
+          <label for="new-account-email">تغییر ایمیل حساب</label>
+          <input id="new-account-email" name="email" type="email" autocomplete="email" required />
+          <button type="submit">ارسال لینک تأیید ایمیل</button>
+        </form>
+        <form id="phone-change-form" class="account-identity-form">
+          <label for="new-account-phone">افزودن یا تغییر شمارهٔ ورود</label>
+          <input id="new-account-phone" name="phone" type="tel" autocomplete="tel" required />
+          <button type="submit">ارسال کد تأیید شماره</button>
+        </form>
+        <form id="phone-change-verification-form" class="account-identity-form" hidden>
+          <label for="phone-change-token">کد تأیید شماره</label>
+          <input id="phone-change-token" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required />
+          <button type="submit">تأیید شمارهٔ ورود</button>
+        </form>
         <h2>&#x0627;&#x0637;&#x0644;&#x0627;&#x0639;&#x0627;&#x062A; &#x06AF;&#x06CC;&#x0631;&#x0646;&#x062F;&#x0647;</h2>
+        <div class="account-avatar-editor">
+          <img id="account-avatar-preview" alt="تصویر حساب" hidden />
+          <label for="account-avatar-file">تصویر پروفایل (PNG، JPG یا WebP، حداکثر ۲ مگابایت)</label>
+          <input id="account-avatar-file" type="file" accept="image/png,image/jpeg,image/webp" />
+          <button type="button" id="upload-account-avatar">ذخیرهٔ تصویر پروفایل</button>
+        </div>
         <form id="profile-form">
           <label for="profile-full-name">&#x0646;&#x0627;&#x0645; &#x0648; &#x0646;&#x0627;&#x0645; &#x062E;&#x0627;&#x0646;&#x0648;&#x0627;&#x062F;&#x06AF;&#x06CC;</label>
-          <input id="profile-full-name" name="full_name" autocomplete="name" readonly required />
+          <input id="profile-full-name" name="full_name" autocomplete="name" maxlength="160" required />
           <label for="profile-mobile">&#x0634;&#x0645;&#x0627;&#x0631;&#x0647; &#x0645;&#x0648;&#x0628;&#x0627;&#x06CC;&#x0644;</label>
-          <input id="profile-mobile" name="mobile" type="tel" autocomplete="tel" readonly required />
+          <input id="profile-mobile" name="mobile" type="tel" autocomplete="tel" maxlength="20" required />
           <label for="profile-address">&#x0622;&#x062F;&#x0631;&#x0633;</label>
-          <textarea id="profile-address" name="address" autocomplete="street-address" readonly required></textarea>
+          <textarea id="profile-address" name="address" autocomplete="street-address" maxlength="1000" required></textarea>
           <label for="profile-province">&#x0627;&#x0633;&#x062A;&#x0627;&#x0646;</label>
-          <input id="profile-province" name="province" autocomplete="address-level1" readonly required />
+          <input id="profile-province" name="province" autocomplete="address-level1" maxlength="100" required />
           <label for="profile-city">&#x0634;&#x0647;&#x0631;</label>
-          <input id="profile-city" name="city" autocomplete="address-level2" readonly required />
+          <input id="profile-city" name="city" autocomplete="address-level2" maxlength="100" required />
           <label for="profile-postal-code">&#x06A9;&#x062F; &#x067E;&#x0633;&#x062A;&#x06CC;</label>
-          <input id="profile-postal-code" name="postal_code" autocomplete="postal-code" readonly required />
+          <input id="profile-postal-code" name="postal_code" autocomplete="postal-code" maxlength="20" required />
+          <button type="submit" id="save-profile-button">&#x0630;&#x062E;&#x06CC;&#x0631;&#x0647; &#x067E;&#x0631;&#x0648;&#x0641;&#x0627;&#x06CC;&#x0644;</button>
+        </form>
+        <button type="button" id="change-password-button" class="account-secondary-action">&#x062A;&#x063A;&#x06CC;&#x06CC;&#x0631; &#x0631;&#x0645;&#x0632; &#x0639;&#x0628;&#x0648;&#x0631;</button>
+        <form id="password-form" hidden>
+          <label for="current-password">رمز عبور فعلی</label>
+          <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" />
+          <label for="new-password">&#x0631;&#x0645;&#x0632; &#x0639;&#x0628;&#x0648;&#x0631; &#x062C;&#x062F;&#x06CC;&#x062F;</label>
+          <input id="new-password" name="password" type="password" minlength="8" autocomplete="new-password" required />
+          <button type="submit">&#x062A;&#x063A;&#x06CC;&#x06CC;&#x0631; &#x0631;&#x0645;&#x0632; &#x0639;&#x0628;&#x0648;&#x0631;</button>
         </form>
           </section>
           <section id="panel-orders" class="account-panel" role="tabpanel" aria-labelledby="tab-orders" hidden>

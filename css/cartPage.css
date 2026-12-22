@@ -204,6 +204,14 @@ a {
   color: #fff;
   font-weight: 800;
 }
+#checkout-button:disabled {
+  background: #d7dad5;
+  color: #777e77;
+  cursor: not-allowed;
+}
+#checkout-button:disabled:hover {
+  background: #d7dad5;
+}
 .empty-cart {
   margin: 0;
   padding: 56px 20px;

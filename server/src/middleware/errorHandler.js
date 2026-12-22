@@ -6,7 +6,11 @@ export function notFoundHandler(req, res) {
 }
 
 export function errorHandler(error, req, res, next) {
-  console.error(error);
+  console.error("API request failed", {
+    name: error?.name || "Error",
+    code: error?.code,
+    statusCode: error?.statusCode,
+  });
 
   if (res.headersSent) {
     return next(error);

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تکمیل سفارش | تی‌برگ</title>
+    <link rel="stylesheet" href="./css/siteHeader.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
+    <link rel="stylesheet" href="css/checkoutstyle.css" />
+  </head>
+  <body>
+    <div data-site-header></div>
+    <div class="tebarg-checkout">
+      <!-- Header -->
+      <header class="checkout-heading">
+        <div>
+          <h1>فقط چند قدم تا چای تازه!</h1>
+          <p>برای ثبت سفارش، اطلاعات ارسال را تکمیل کنید.</p>
+        </div>
+
+        <a href="cart.html" class="back-shop"> بازگشت به سبد خرید </a>
+      </header>
+
+      <!-- Checkout Progress -->
+      <div class="checkout-progress">
+        <div class="progress-item completed">
+          <span class="progress-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span>
+          <span>سبد خرید</span>
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-item active">
+          <span class="progress-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+          <span>اطلاعات ارسال</span>
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-item">
+          <span class="progress-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <span>پرداخت</span>
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-item">
+          <span class="progress-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+          <span>تکمیل سفارش</span>
+        </div>
+      </div>
+
+      <!-- Main Layout -->
+      <div class="checkout-layout">
+        <!-- Left Content -->
+        <main class="checkout-main">
+          <h2 class="checkout-section-title">
+            <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            آدرس و نحوه ارسال
+          </h2>
+
+          <!-- STATE 1: Guest User -->
+          <section id="guestState" class="checkout-state" hidden>
+            <div class="guest-message">
+              <div class="guest-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg></div>
+
+              <h2>برای ادامه خرید وارد حساب کاربری شوید</h2>
+
+              <p>
+                برای ثبت آدرس و پیگیری سفارش، ابتدا وارد حساب کاربری خود شوید.
+                اگر هنوز در تی‌برگ حساب کاربری ندارید، می‌توانید ثبت‌نام کنید.
+              </p>
+
+              <div class="guest-actions">
+                <button
+                  type="button"
+                  class="guest-btn primary"
+                  id="loginButton"
+                >
+                  ورود به حساب کاربری
+                </button>
+
+                <button
+                  type="button"
+                  class="guest-btn secondary"
+                  id="registerButton"
+                >
+                  ثبت‌نام در تی‌برگ
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- STATE 2: Logged In Without Address -->
+          <section id="emptyAddressState" class="checkout-state" hidden>
+            <div class="empty-address">
+              <div class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+
+              <h2>هنوز آدرسی ثبت نکرده‌اید!</h2>
+
+              <p>برای دریافت سفارش، ابتدا آدرس محل تحویل خود را ثبت کنید.</p>
+
+              <button
+                type="button"
+                class="guest-btn primary"
+                id="addAddressButton"
+              >
+                + افزودن آدرس جدید
+              </button>
+            </div>
+          </section>
+
+          <!-- STATE 3: Logged In With Addresses -->
+          <section id="addressListState" class="checkout-state" hidden>
+            <div class="address-header">
+              <h2>آدرس‌های من</h2>
+
+              <button
+                type="button"
+                class="guest-btn secondary"
+                id="newAddressButton"
+              >
+                + افزودن آدرس جدید
+              </button>
+            </div>
+
+            <!-- Addresses from Backend -->
+            <div id="addressList"></div>
+
+            <!-- Shipping Method -->
+            <div class="shipping-method">
+              <h3>روش ارسال</h3>
+
+              <label class="shipping-option">
+                <input
+                  type="radio"
+                  name="shippingMethod"
+                  value="standard"
+                  checked
+                />
+
+                <span>ارسال عادی</span>
+
+                <span>۲ تا ۴ روز کاری</span>
+              </label>
+
+              <label class="shipping-option">
+                <input type="radio" name="shippingMethod" value="express" />
+
+                <span>ارسال سریع</span>
+
+                <span>۱ تا ۲ روز کاری</span>
+              </label>
+            </div>
+
+            <button
+              type="button"
+              class="guest-btn primary"
+              id="continueToPayment"
+            >
+              ادامه و انتخاب روش پرداخت
+            </button>
+          </section>
+        </main>
+
+        <!-- Order Summary -->
+        <aside class="order-summary">
+          <h2 class="summary-title">خلاصه سفارش</h2>
+
+          <!-- Product -->
+          <div id="checkout-products" class="checkout-products" aria-live="polite"></div>
+
+          <!-- Price -->
+          <div class="summary-row">
+            <span>جمع محصولات</span>
+
+            <strong id="subtotal"> ۱۵۰,۰۰۰ تومان </strong>
+          </div>
+
+          <div class="summary-row">
+            <span>هزینه ارسال</span>
+
+            <strong id="shippingCost"> پس از انتخاب روش ارسال </strong>
+          </div>
+
+          <div class="summary-total">
+            <span>مبلغ قابل پرداخت</span>
+
+            <strong id="totalPrice"> ۱۵۰,۰۰۰ تومان </strong>
+          </div>
+
+          <!-- Benefits -->
+          <div class="summary-benefits">
+            <div class="benefit">
+              <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/><path d="m8.5 11.5 2.2 2.2 4.8-4.8"/></svg></span>
+              <span>پرداخت امن</span>
+            </div>
+
+            <div class="benefit">
+              <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+              <span>ارسال مطمئن</span>
+            </div>
+
+            <div class="benefit">
+              <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg></span>
+              <span>پشتیبانی مشتریان</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div data-site-footer></div>
+
+    <!-- Add / Edit Address Modal -->
+    <div id="addressModal" class="checkout-modal" hidden>
+      <div class="modal-content">
+        <button
+          type="button"
+          id="closeAddressModal"
+          class="modal-close"
+          aria-label="بستن"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+
+        <div class="modal-header">
+          <span class="modal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+
+          <h2 id="addressModalTitle">افزودن آدرس جدید</h2>
+
+          <p>اطلاعات محل تحویل سفارش را وارد کنید.</p>
+        </div>
+
+        <form id="addressForm">
+          <input type="hidden" id="editingAddressId" />
+
+          <div class="form-group">
+            <label for="addressTitle"> عنوان آدرس </label>
+
+            <input
+              type="text"
+              id="addressTitle"
+              name="title"
+              placeholder="مثلاً خانه یا محل کار"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="receiverName"> نام و نام خانوادگی تحویل‌گیرنده </label>
+
+            <input
+              type="text"
+              id="receiverName"
+              name="receiverName"
+              placeholder="نام کامل"
+              maxlength="150"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="receiverMobile"> شماره موبایل </label>
+
+            <input
+              type="tel"
+              id="receiverMobile"
+              name="mobile"
+              placeholder="0912XXXXXXX"
+              maxlength="11"
+              inputmode="numeric"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="province"> استان </label>
+
+              <select id="province" name="province" required>
+                <option value="">انتخاب استان</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="city"> شهر </label>
+
+              <select id="city" name="city" required>
+                <option value="">ابتدا استان را انتخاب کنید</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fullAddress"> آدرس کامل </label>
+
+            <textarea
+              id="fullAddress"
+              name="address"
+              rows="3"
+              placeholder="خیابان، کوچه، پلاک و واحد"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="postalCode"> کد پستی </label>
+
+            <input
+              type="text"
+              id="postalCode"
+              name="postalCode"
+              maxlength="10"
+              inputmode="numeric"
+              placeholder="۱۰ رقم کد پستی"
+              required
+            />
+          </div>
+
+          <div class="form-group default-address-option">
+            <label>
+              <input type="checkbox" name="is_default" id="isDefaultAddress" />
+
+              ثبت به عنوان آدرس پیش‌فرض
+            </label>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="guest-btn secondary"
+              id="cancelAddressModal"
+            >
+              انصراف
+            </button>
+
+            <button
+              type="submit"
+              class="guest-btn primary"
+              id="saveAddressButton"
+            >
+              ذخیره آدرس
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./js/api-config.js"></script>
+    <script src="./js/siteHeader.js" defer></script>
+    <script type="module" src="js/checkout-addresses.js"></script>
+    <script src="./js/footer.js" defer></script>
+  </body>
+</html>

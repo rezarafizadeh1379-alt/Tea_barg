@@ -1,4 +1,5 @@
 import { productPriceMarkup } from "./priceDisplay.js";
+import { hydrateAccountCart } from "./accountCloud.js";
 
 export function renderCartContents(items) {
   const cartItems = document.querySelector("#cart-items");
@@ -82,6 +83,7 @@ export function initCartPanel() {
         <button type="button" id="close-cart" aria-label="بستن سبد خرید">×</button>
       </div>
       <div id="cart-items" class="cart-items"></div>
+      <p id="cart-sync-status" role="status" aria-live="polite" hidden></p>
       <div class="cart-footer">
         <div>تعداد: <span id="total-items">0</span></div>
         <div>مجموع: <span id="total-price">0</span></div>
@@ -116,7 +118,11 @@ export function initCartPanel() {
 
   closeButton?.addEventListener("click", () => setOpen(false));
   reopenButton?.addEventListener("click", () => setOpen(true));
+  window.addEventListener("cart:updated", (event) => {
+    renderCartContents(Array.isArray(event.detail?.cart) ? event.detail.cart : []);
+  });
   setOpen(cart?.classList.contains("active") ?? false);
+  void hydrateAccountCart();
 
   return { openCart: () => setOpen(true), closeCart: () => setOpen(false) };
 }

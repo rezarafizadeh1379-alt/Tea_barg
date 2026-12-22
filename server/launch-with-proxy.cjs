@@ -32,6 +32,13 @@ if (proxy) {
   env.HTTP_PROXY ||= proxy;
   env.HTTPS_PROXY ||= proxy;
   env.NODE_USE_ENV_PROXY = "1";
+  const noProxy = new Set((env.NO_PROXY || env.no_proxy || "")
+    .split(",")
+    .map((host) => host.trim())
+    .filter(Boolean));
+  for (const host of ["localhost", "127.0.0.1", "::1"]) noProxy.add(host);
+  env.NO_PROXY = [...noProxy].join(",");
+  env.no_proxy = env.NO_PROXY;
 }
 
 const args = process.argv.slice(2);

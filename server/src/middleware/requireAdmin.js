@@ -48,8 +48,6 @@ export async function requireAdmin(req, res, next) {
       // the token expired or the backend Supabase project/key is misconfigured.
       console.error("Admin token verification failed:", {
         status: userError?.status,
-        code: userError?.code,
-        message: userError?.message,
       });
       const networkFailure = !userError?.status || userError.status === 429 || userError.status >= 500;
       return res.status(networkFailure ? 503 : 401).json({
@@ -62,7 +60,7 @@ export async function requireAdmin(req, res, next) {
 
     const adminResult = await supabaseHttp(`/rest/v1/admin_users?user_id=eq.${encodeURIComponent(user.id)}&role=eq.admin&active=eq.true&select=user_id,role,active&limit=1`);
     if (adminResult.status < 200 || adminResult.status >= 300) {
-      console.error("Admin lookup failed:", { status: adminResult.status, message: adminResult.data?.message || adminResult.data?.hint });
+      console.error("Admin lookup failed:", { status: adminResult.status });
 
       return res.status(500).json({
         success: false,
@@ -83,7 +81,7 @@ export async function requireAdmin(req, res, next) {
 
     next();
   } catch (error) {
-    console.error("requireAdmin error:", error);
+    console.error("Admin authentication check failed", { name: error?.name || "Error", code: error?.code });
 
     return res.status(500).json({
       success: false,

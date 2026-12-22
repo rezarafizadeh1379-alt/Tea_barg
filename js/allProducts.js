@@ -1,11 +1,12 @@
 import Products from "../models/Products.js";
 import { fetchCategoryData, fetchProducts } from "../utils/httpReq.js";
+import { hydrateAccountCart, writeLocalCart } from "./accountCloud.js";
 
 const grid = document.querySelector("#all-products-grid");
 const status = document.querySelector("#all-products-status");
 const categoriesElement = document.querySelector("#all-products-categories");
 const searchInput = document.querySelector("#all-products-search");
-const cartCount = document.querySelector(".cart-count");
+let cartCount = document.querySelector(".cart-count");
 const API_BASE_URL = "";
 
 let selectedCategoryId = "all";
@@ -28,12 +29,17 @@ function updateCartCount() {
   if (cartCount) cartCount.textContent = count.toLocaleString("fa-IR");
 }
 
+document.addEventListener("site-header:loaded", () => {
+  cartCount = document.querySelector(".cart-count");
+  updateCartCount();
+});
+
 function addToCart(product) {
   const cart = getCart();
   const found = cart.find((item) => String(item.id) === String(product.id));
   if (found) found.quantity = (Number(found.quantity) || 0) + 1;
   else cart.push({ ...product, quantity: 1 });
-  localStorage.setItem("cart", JSON.stringify(cart));
+  writeLocalCart(cart);
   updateCartCount();
 }
 
@@ -100,6 +106,7 @@ async function selectCategory(categoryId, button) {
 }
 
 async function init() {
+  await hydrateAccountCart();
   updateCartCount();
   const allButton = categoriesElement.querySelector('[data-category-id="all"]');
   allButton.addEventListener("click", () => selectCategory("all", allButton));

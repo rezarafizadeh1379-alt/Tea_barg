@@ -1,5 +1,4 @@
 (() => {
-  console.log("ACCOUNT MENU JS LOADED");
   const mount = document.querySelector("[data-site-header]");
   if (!mount) {
     console.error("ACCOUNT MENU MOUNT NOT FOUND: [data-site-header]");
@@ -38,7 +37,6 @@
         if (!event.key || event.key === "cart" || event.key === "shopping-cart") refreshCartBadge(readStoredCart());
       });
       const supabaseClientUrl = new URL("./admin/adminSupabase.js", scriptUrl);
-      console.log("ACCOUNT MENU SUPABASE CLIENT URL:", supabaseClientUrl.href);
       const { default: supabase } = await import(supabaseClientUrl.href);
       document.dispatchEvent(new Event("site-header:loaded"));
       const headerCartLink = mount.querySelector(".cart-btn");
@@ -50,11 +48,9 @@
       document.addEventListener("click", (event) => { if (dropdown && !dropdown.contains(event.target)) { menu.hidden = true; toggle?.setAttribute("aria-expanded", "false"); } });
       const accountButton = mount.querySelector(".account-btn");
       const accountMenuElement = mount.querySelector("#account-dropdown");
-      console.log("ACCOUNT MENU ELEMENT:", accountMenuElement);
       const accountMenu = accountMenuElement;
       const renderAccountMenu = (currentSession) => {
         if (!accountMenu) return;
-        console.log("RENDER ACCOUNT MENU", !!currentSession);
         accountMenu.innerHTML = currentSession
           ? `
               <a href="./userAccount.html#account-sidebar">پروفایل من</a>
@@ -64,7 +60,6 @@
               <a href="./userAccount.html#logout" class="account-logout-link">خروج از حساب</a>
             `
           : '<a href="./userAccount.html#login-form">ورود / ثبت‌نام</a>';
-        console.log("ACCOUNT MENU HTML:", accountMenu.innerHTML);
       };
       if (!mount.dataset.authSubscribed) {
         mount.dataset.authSubscribed = "true";
@@ -76,20 +71,17 @@
               const { error } = await supabase.auth.setSession({ access_token: legacy.accessToken, refresh_token: legacy.refreshToken });
               if (!error) localStorage.removeItem("teabarg-account-session");
             }
-          } catch (error) { console.warn("Could not migrate the previous sign-in session.", error); }
+          } catch { /* Ignore invalid legacy browser session data. */ }
         }
         const { data: { session } } = await supabase.auth.getSession();
-        console.log("CURRENT SESSION:", session);
         renderAccountMenu(session);
         supabase.auth.onAuthStateChange((event, nextSession) => {
-          console.log("AUTH EVENT:", event, nextSession);
           renderAccountMenu(nextSession);
         });
       }
       accountButton?.addEventListener("click", () => {
         accountMenu.hidden = !accountMenu.hidden;
         accountButton.setAttribute("aria-expanded", String(!accountMenu.hidden));
-        console.log("ACCOUNT DROPDOWN OPEN:", !accountMenu.hidden);
       });
       document.addEventListener("click", (event) => {
         if (!mount.querySelector(".account-menu-wrap")?.contains(event.target)) {

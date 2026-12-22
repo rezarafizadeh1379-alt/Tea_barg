@@ -1,6 +1,7 @@
 import { productPriceMarkup } from "./priceDisplay.js";
 import Products from "../models/Products.js";
 import { fetchCategoryData, fetchProducts } from "../utils/httpReq.js";
+import { writeLocalCart } from "./accountCloud.js";
 
 const tabs = document.querySelector("#category-tabs");
 const title = document.querySelector("#category-title");
@@ -46,8 +47,7 @@ function addToCart(product) {
     cart.push({ ...product, quantity: 1 });
   }
 
-  localStorage.setItem("cart", JSON.stringify(cart));
-  localStorage.setItem("shopping-cart", JSON.stringify(cart));
+  writeLocalCart(cart);
   updateCartCount();
 }
 
@@ -83,7 +83,7 @@ function changeQuantity(id, delta) {
   const items = getCart(); const item = items.find((entry) => String(entry.id) === String(id)); if (!item) return;
   item.quantity = (Number(item.quantity) || 0) + delta;
   const next = items.filter((entry) => entry.quantity > 0);
-  localStorage.setItem("cart", JSON.stringify(next)); localStorage.setItem("shopping-cart", JSON.stringify(next)); updateCartCount();
+  writeLocalCart(next); updateCartCount();
 }
 async function getAllCategoryProducts(category, requestId) {
   const products = [];

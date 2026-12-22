@@ -2,6 +2,8 @@ import supabase from "../config/supabaseClient.js";
 import { mapProductList } from "../utils/productMapper.js";
 
 const CAMPAIGN_ID = 1;
+let cachedCampaign;
+let campaignCacheUntil = 0;
 
 function normalizeIds(values, name) {
   if (!Array.isArray(values)) throw new Error(`${name} must be an array`);
@@ -13,12 +15,20 @@ function normalizeIds(values, name) {
 }
 
 export async function getDiscountCampaign() {
+  if (campaignCacheUntil > Date.now()) return cachedCampaign;
   const { data, error } = await supabase
     .from("discount_campaigns")
     .select("id,title,percent,category_ids,product_ids,starts_at,expires_at,updated_at")
     .eq("id", CAMPAIGN_ID)
     .maybeSingle();
   if (error) throw error;
+  cachedCampaign = data;
+  const now = Date.now();
+  const transitions = [data?.starts_at, data?.expires_at]
+    .filter(Boolean)
+    .map((value) => new Date(value).getTime())
+    .filter((value) => value > now);
+  campaignCacheUntil = Math.min(now + 15000, ...transitions, now + 15000);
   return data;
 }
 
@@ -59,6 +69,8 @@ export async function saveDiscountCampaign(payload = {}) {
     p_expires_at: expiresAt?.toISOString() ?? null,
   });
   if (error) throw error;
+  cachedCampaign = null;
+  campaignCacheUntil = 0;
   return data ? {
     id: CAMPAIGN_ID,
     title: data.title,
@@ -183,4 +195,6 @@ export async function getPublicDiscountCampaign() {
 export async function clearDiscountCampaign() {
   const { error } = await supabase.from("discount_campaigns").delete().eq("id", CAMPAIGN_ID);
   if (error) throw error;
+  cachedCampaign = null;
+  campaignCacheUntil = 0;
 }

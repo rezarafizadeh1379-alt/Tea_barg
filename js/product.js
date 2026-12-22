@@ -1,5 +1,6 @@
 import { productPriceMarkup } from "./priceDisplay.js";
 import { initCartPanel, renderCartContents } from "./cartPanel.js";
+import { getAccountFavorites, setAccountFavorite, writeLocalCart } from "./accountCloud.js";
 const { openCart } = initCartPanel();
 
 const root = document.querySelector("#product-detail");
@@ -29,10 +30,7 @@ function getCart() {
 }
 
 function saveCart(items) {
-  localStorage.setItem("cart", JSON.stringify(items));
-  window.dispatchEvent(
-    new CustomEvent("cart:updated", { detail: { cart: items } }),
-  );
+  writeLocalCart(items);
   renderCart();
 }
 
@@ -241,15 +239,48 @@ function renderProduct(product) {
   favorite.setAttribute("aria-pressed", "false");
   favorite.innerHTML =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.3Z"/></svg>';
-  favorite.addEventListener("click", () => {
-    const pressed = favorite.getAttribute("aria-pressed") !== "true";
+  const actionStatus = document.createElement("p");
+  actionStatus.className = "product-action-status";
+  actionStatus.setAttribute("role", "status");
+  actionStatus.setAttribute("aria-live", "polite");
+  let favoriteBusy = true;
+  const setFavoriteState = (pressed) => {
     favorite.setAttribute("aria-pressed", String(pressed));
-    favorite.setAttribute(
-      "aria-label",
-      pressed ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها",
-    );
+    favorite.setAttribute("aria-label", pressed ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها");
+  };
+  void getAccountFavorites().then((favorites) => {
+    if (favorites) setFavoriteState(favorites.some((item) => String(item.id) === String(product.id)));
+  }).catch(() => {
+    actionStatus.textContent = "وضعیت علاقه‌مندی دریافت نشد.";
+  }).finally(() => {
+    favoriteBusy = false;
+    favorite.disabled = false;
   });
-  actions.append(quantityPicker, addButton, favorite);
+  favorite.disabled = true;
+  favorite.addEventListener("click", async () => {
+    if (favoriteBusy) return;
+    favoriteBusy = true;
+    favorite.disabled = true;
+    actionStatus.textContent = "";
+    const current = favorite.getAttribute("aria-pressed") === "true";
+    try {
+      const favorites = await getAccountFavorites();
+      if (favorites === null) {
+        const returnTo = `${location.pathname}${location.search}`;
+        location.href = `./userAccount.html?intent=favorite&productId=${encodeURIComponent(product.id)}&returnTo=${encodeURIComponent(returnTo)}`;
+        return;
+      }
+      await setAccountFavorite(product.id, !current);
+      setFavoriteState(!current);
+      actionStatus.textContent = current ? "از علاقه‌مندی‌ها حذف شد." : "به علاقه‌مندی‌ها اضافه شد.";
+    } catch (error) {
+      actionStatus.textContent = error.message || "ذخیرهٔ علاقه‌مندی انجام نشد.";
+    } finally {
+      favoriteBusy = false;
+      favorite.disabled = false;
+    }
+  });
+  actions.append(quantityPicker, addButton, favorite, actionStatus);
   info.append(actions);
   root.replaceChildren(gallery, info);
   document.title = `${product.name || "محصول"} | تی برگ`;
